@@ -1,13 +1,6 @@
-import Navbar from "@/components/navbar";
-import { ThemeProvider } from "@/components/theme-provider";
-import { QueryProvider } from "@/components/providers/query-provider";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { DATA } from "@/data/resume";
-import { cn } from "@/lib/utils";
 import type { Metadata } from "next";
 import "./globals.css";
-import { LightRays } from "@/components/light-rays";
-import AIChatDialog from "@/components/ai/ai-chat-dialog";
 
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
@@ -52,24 +45,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body
-        className={cn(
-          "min-h-screen bg-background font-sans antialiased relative max-w-2xl mx-auto py-12 sm:py-24 px-6 border"
-        )}
-      >
-        <ThemeProvider attribute="class" defaultTheme="light">
-          <QueryProvider>
-            <TooltipProvider delayDuration={0}>
-              <div className="absolute top-0 left-0 h-[600px] w-full overflow-hidden">
-                <LightRays />
-              </div>
-              {children}
-              <Navbar />
-              <AIChatDialog />
-            </TooltipProvider>
-          </QueryProvider>
-        </ThemeProvider>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }

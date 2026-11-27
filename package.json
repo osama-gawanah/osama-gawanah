@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "cv": "node scripts/generate-cv.mjs",
+    "cv:career-ops": "node scripts/generate-cv.mjs --out career-ops/cv.md"
   },
   "dependencies": {
     "@radix-ui/react-avatar": "^1.1.6",

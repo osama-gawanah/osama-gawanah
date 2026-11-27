@@ -37,16 +37,22 @@ export const DATA = {
     email: "osama.gawanah@gmail.com",
     tel: "+972567008908",
     social: {
-      WhatsApp: {
-        name: "WhatsApp",
-        url: "https://wa.me/972567008908",
-        icon: Icons.whatsapp,
-        navbar: true,
-      },
       LinkedIn: {
         name: "LinkedIn",
         url: "https://www.linkedin.com/in/osama-jawana/",
         icon: Icons.linkedin,
+        navbar: true,
+      },
+      GitHub: {
+        name: "GitHub",
+        url: "https://github.com/osama-gawanah",
+        icon: Icons.github,
+        navbar: true,
+      },
+      WhatsApp: {
+        name: "WhatsApp",
+        url: "https://wa.me/972567008908",
+        icon: Icons.whatsapp,
         navbar: true,
       },
       // Freelance: {
@@ -79,7 +85,7 @@ export const DATA = {
   work: [
     {
       company: "Mlsoon",
-      href: "https://mlsoon.net",
+      href: "https://mlsoon.sa",
       badges: [],
       location: "Remote",
       title: "Front End Developer",
@@ -91,7 +97,7 @@ export const DATA = {
     },
     {
       company: "BitLab",
-      href: "https://theinnolab.co",
+      href: "https://bitlab.co/",
       badges: [],
       location: "Remote",
       title: "Front End Developer",
@@ -139,7 +145,7 @@ export const DATA = {
   projects: [
     {
       title: "Mlsoon AI Commerce",
-      href: "https://mlsoon.net",
+      href: "https://mlsoon.sa",
       dates: "February 2026 - Present",
       active: true,
       description:
@@ -159,6 +165,45 @@ export const DATA = {
       image: "/works/mlsoon.png",
       video: "",
       imageView: "/view-mlsoon.png",
+    },
+    {
+      title: "Saud bin Abdulmajeed",
+      href: "https://saudbinabdulmajeed.com/",
+      dates: "June 2026",
+      active: true,
+      description:
+        "Built a bilingual portfolio for Saudi composer and music researcher Saud bin Abdulmajeed, with a career timeline, listening links, and a contact form. The site includes Arabic and English layouts and an editorial design.",
+      technologies: ["Next.js", "TypeScript", "React", "TailwindCSS", "Framer Motion", "i18n / RTL", "SEO"],
+      links: [],
+      image: "/works/saud.svg",
+      video: "",
+      imageView: "/portfolio/channels/saud.webp",
+    },
+    {
+      title: "OND — Oud & Darbuka",
+      href: "https://web.oudanddarbuka.com/",
+      dates: "June 2026",
+      active: true,
+      description:
+        "Built the bilingual marketing site and browser dashboard for the OND Arabic rhythm app. The web app includes rhythm and song libraries, adjustable playback speed and pitch, AI stem separation, audio extraction, and subscription management.",
+      technologies: ["Next.js", "TypeScript", "React", "TailwindCSS", "REST API", "React Query", "Zustand", "Web Audio API", "i18n / RTL"],
+      links: [],
+      image: "/works/ond.svg",
+      video: "",
+      imageView: "/portfolio/channels/ond.webp",
+    },
+    {
+      title: "RETM | رتم",
+      href: "https://retm.app",
+      dates: "June 2026",
+      active: true,
+      description:
+        "Built the Arabic and English web experience for RETM, including the marketing site, rhythm library, lyrics, authentication, and dashboard. The platform includes a tuner, metronome, recorder, and practice tools for Arabic musicians.",
+      technologies: ["Next.js", "TypeScript", "React", "TailwindCSS", "REST API", "Radix UI", "Framer Motion", "i18n / RTL"],
+      links: [],
+      image: "/works/retm.svg",
+      video: "",
+      imageView: "/portfolio/channels/retm.webp",
     },
     {
       title: "QSE Cloud Platform",
@@ -304,6 +349,105 @@ export const DATA = {
       image: "/limelite-view-2.svg",
       video: "",
       imageView: "/limelite-view-2.svg",
+    },
+  ],
+  cinematicProjects: [
+    {
+      title: "Vimto Arabia",
+      href: "https://vimtoarabia.vercel.app/",
+      dates: "November 2026",
+      active: true,
+      description:
+        "An Arabic brand experience for Vimto Original Cordial. The bottle moves through the story, serving guide, and product lineup as visitors scroll. The site includes right-to-left navigation, section search, and a video story player.",
+      technologies: ["Next.js", "React", "TypeScript", "CSS"],
+      links: [
+        {
+          type: "Live Website",
+          href: "https://vimtoarabia.vercel.app/",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+      image: "/portfolio/channels/vimto.webp",
+      video: "",
+      imageView: "/portfolio/channels/vimto.webp",
+    },
+    {
+      title: "Abaya — Gulf Abaya Atelier",
+      href: "https://abaya-nine.vercel.app/",
+      dates: "October 2026",
+      active: true,
+      description:
+        "An interactive editorial atelier presenting bespoke Gulf abayas crafted in Riyadh. Features real-time garment physics, 3D fabric and cut examination, fluid scroll choreography, transparent studio photography, and an immersive couture runway experience.",
+      technologies: [
+        "Next.js",
+        "TypeScript",
+        "TailwindCSS",
+        "Framer Motion",
+        "Garment Physics",
+        "Interactive Canvas",
+      ],
+      links: [
+        {
+          type: "Live Website",
+          href: "https://abaya-nine.vercel.app/",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+      image: "/works/abaya.jpg",
+      video: "",
+      imageView: "/abaya-view.webp",
+    },
+    {
+      title: "Menya Kuro — Authentic Japanese Ramen",
+      href: "https://menya-gamma.vercel.app/",
+      dates: "October 2026",
+      active: true,
+      description:
+        "A cinematic traditional Japanese ramen bar entrance inspired by Kyoto izakayas. Features interactive lantern ignition on scroll, noren curtain reveal, animated sliding shoji doors, rising broth steam canvas, and an interactive master countertop.",
+      technologies: [
+        "Next.js",
+        "TypeScript",
+        "TailwindCSS",
+        "Canvas Steam",
+        "Framer Motion",
+        "Spatial Audio",
+      ],
+      links: [
+        {
+          type: "Live Website",
+          href: "https://menya-gamma.vercel.app/",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+      image: "/works/menya.jpg",
+      video: "",
+      imageView: "/menya-view.jpg",
+    },
+    {
+      title: "Zaydak — Smart AI Commerce",
+      href: "https://zaydak.com",
+      dates: "September 2026 - Present",
+      active: true,
+      description:
+        "Next-generation conversational Arabic AI commerce platform. Built as an end-to-end multi-tenant system where conversational AI acts as both the storefront and the control room, with instant WhatsApp selling, smart negotiation, and multi-channel fulfillment.",
+      technologies: [
+        "Next.js",
+        "TypeScript",
+        "TailwindCSS",
+        "AI Agents",
+        "WhatsApp API",
+        "GraphQL",
+      ],
+      links: [
+        {
+          type: "Live Platform",
+          href: "https://zaydak.com",
+          icon: <Icons.globe className="size-3" />,
+        },
+      ],
+      image: "/works/zaydak.png",
+      video: "",
+      imageView: "/view-mlsoon.png",
     },
   ],
   hackathons: [],
