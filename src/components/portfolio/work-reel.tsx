@@ -2,8 +2,7 @@
 
 import * as React from "react"
 import Image from "next/image"
-import { ArrowDown } from "lucide-react"
-import { featuredProjects, profile } from "@/data/portfolio"
+import { featuredProjects, profile, projects } from "@/data/portfolio"
 import { usePortfolioLocale } from "@/i18n/portfolio-locale"
 import "./work-helix.css"
 
@@ -23,9 +22,6 @@ const PHASE = {
   grid: [0.53, 0.63],
   gridStagger: 0.026,
   gridScroll: [0.8, 1],
-  /** Static intro when reduced motion is enabled. */
-  calmOut: [0.04, 0.2],
-  calmIn: [0.42, 0.58],
 }
 
 /** Cards per helix turn, and the turn's rise in card heights. */
@@ -62,7 +58,12 @@ const px = (v: number) => v.toFixed(2) + "px"
 // The ribbon's lower end leaves the screen last, while the grid lands, so
 // the grid's six sit at its upper end and are gone before their tiles arrive.
 const ribbon = featuredProjects.slice(0, 12).reverse()
-const tiles = featuredProjects.slice(0, 6)
+const landingProjects = featuredProjects.slice(0, 6)
+const galleryProjects = [
+  ...landingProjects,
+  ...projects.filter((project) => !landingProjects.includes(project)),
+]
+const captionHeight = 24
 
 export function WorkReel() {
   const { copy, direction, locale } = usePortfolioLocale()
@@ -77,7 +78,7 @@ export function WorkReel() {
   const l2Ref = React.useRef(null as HTMLDivElement | null)
   const portRef = React.useRef(null as HTMLDivElement | null)
   const footRef = React.useRef(null as HTMLDivElement | null)
-  const gridRef = React.useRef(null as HTMLDivElement | null)
+  const gridRef = React.useRef(null as HTMLUListElement | null)
   const [ready, setReady] = React.useState(false)
   const [reduced, setReduced] = React.useState(false)
 
@@ -115,16 +116,23 @@ export function WorkReel() {
     const port = portRef.current
     const foot = footRef.current
     const grid = gridRef.current
-    if (!ready || !root || !stage || !view || !group || !screw || !l1 || !l2 || !port || !foot || !grid) return
+    if (!ready || reduced || !root || !stage || !view || !group || !screw || !l1 || !l2 || !port || !foot || !grid) return
     const slices = Array.from(screw.children) as HTMLDivElement[]
-    const cards = Array.from(grid.children) as HTMLDivElement[]
+    const cards = Array.from(grid.querySelectorAll("a"))
+    const setCardInteractive = (card: HTMLAnchorElement, interactive: boolean) => {
+      const tabIndex = interactive ? 0 : -1
+      if (card.tabIndex === tabIndex) return
+      card.tabIndex = tabIndex
+      card.setAttribute("aria-hidden", String(!interactive))
+    }
     const n = ribbon.length
     const S = HELIX.slices
 
     // ---- layout, redone on resize and when the fonts land ----
     const L = {
       W: 0, H: 0, R: 0, cw: 0, ch: 0, pitch: 0, dTheta: 0, persp: 0, zHead: 0,
-      cols: 3, slot: [] as { x: number; y: number }[], tw: 0, th: 0, gridH: 0, top: 0, bottom: 0, g: 0,
+      cols: 3, slot: [] as { x: number; y: number }[], tw: 0, th: 0,
+      landingHeight: 0, pinTravel: 0, travel: 0, top: 0, bottom: 0,
     }
     const layout = () => {
       const W = stage.clientWidth
@@ -133,8 +141,7 @@ export function WorkReel() {
       L.W = W
       L.H = H
       const mobile = W < 720
-      const g = parseFloat(getComputedStyle(foot).paddingLeft) || 24
-      L.g = g
+      const g = parseFloat(getComputedStyle(foot).paddingInlineStart) || 24
       L.bottom = g + 54
 
       // helix
@@ -206,17 +213,24 @@ export function WorkReel() {
       L.cols = cols
       L.tw = (gridWidth - (cols - 1) * gx) / cols
       L.th = L.tw / 1.5
-      const capRow = 22
-      const rows = Math.ceil(tiles.length / cols)
-      L.gridH = rows * (L.th + capRow) + (rows - 1) * gy
+      const rowStep = L.th + captionHeight + gy
+      const rows = Math.ceil(cards.length / cols)
+      const landingRows = Math.ceil(landingProjects.length / cols)
+      // After the landing sequence, the remaining rows move one pixel per scrolled pixel.
+      const extraTravel = (rows - landingRows) * rowStep
+      L.landingHeight = landingRows * rowStep - gy
+      root.style.setProperty("--hrh-extra-travel", px(extraTravel))
+      L.travel = root.offsetHeight - H
+      L.pinTravel = L.travel - extraTravel
       L.top = mobile ? 78 : 104
-      L.slot = tiles.map((_, i) => ({ x: gridStart + (rtl ? cols - 1 - (i % cols) : i % cols) * (L.tw + gx), y: Math.floor(i / cols) * (L.th + capRow + gy) }))
+      L.slot = cards.map((_, i) => ({ x: gridStart + (rtl ? cols - 1 - (i % cols) : i % cols) * (L.tw + gx), y: Math.floor(i / cols) * rowStep }))
       cards.forEach((c) => {
         const img = c.firstElementChild as HTMLElement
         img.style.width = px(L.tw)
         img.style.height = px(L.th)
         c.style.width = px(L.tw)
       })
+      cur = target()
       draw(true)
     }
 
@@ -225,14 +239,13 @@ export function WorkReel() {
     
     const shade = new Float32Array(slices.length).fill(-1)
     const draw = (force?: boolean) => {
-      const p = cur
       const { W, H } = L
       if (!W) return
-      const calm = reduced
+      const p = clamp01(cur / L.pinTravel)
 
       // headline + chrome
       const hd = headline(p)
-      const out = calm ? 1 - seg(p, PHASE.calmOut[0], PHASE.calmOut[1]) : 1
+      root.toggleAttribute("data-showing-projects", hd.gone)
       const shift = W * 0.95
       const z = L.zHead
       const s = L.persp / (L.persp - z)
@@ -240,18 +253,18 @@ export function WorkReel() {
         const x = Number(el.dataset.x) + dx / s
         const y = Number(el.dataset.y)
         el.style.transform = "translate3d(" + px(x) + "," + px(y) + "," + px(z) + ")"
-        el.style.opacity = calm ? String(out) : hd.gone ? "0" : "1"
+        el.style.opacity = hd.gone ? "0" : "1"
       }
-      setHead(l1, calm ? 0 : hd.l1 * shift)
-      setHead(port, calm ? 0 : hd.l1 * shift)
-      setHead(l2, calm ? 0 : hd.l2 * shift)
-      const bioT = calm ? 1 - out : seg(p, PHASE.bio[0], PHASE.bio[1])
+      setHead(l1, hd.l1 * shift)
+      setHead(port, hd.l1 * shift)
+      setHead(l2, hd.l2 * shift)
+      const bioT = seg(p, PHASE.bio[0], PHASE.bio[1])
       foot.style.opacity = String(1 - bioT)
       foot.style.transform = "translateY(" + px(bioT * 40) + ")"
 
       // helix
       const hx = helix(p)
-      if (calm || hx.t <= 0 || hx.t >= 1) {
+      if (hx.t <= 0 || hx.t >= 1) {
         group.style.visibility = "hidden"
       } else {
         group.style.visibility = "visible"
@@ -281,27 +294,20 @@ export function WorkReel() {
       // grid
       const scrollY = gridScroll(p)
       const avail = H - L.top - L.bottom
-      const landY = H * 0.4
-      const endY = L.gridH <= avail ? L.top + (avail - L.gridH) / 2 : H - L.bottom - L.gridH
-      const baseY = landY + (endY - landY) * scrollY
+      const landY = Math.min(H * 0.4, Math.max(16, H - L.th - captionHeight - 16))
+      const endY = L.landingHeight <= avail ? L.top + (avail - L.landingHeight) / 2 : H - L.bottom - L.landingHeight
+      const baseY = landY + (endY - landY) * scrollY - Math.max(0, cur - L.pinTravel)
       for (let i = 0; i < cards.length; i++) {
         const el = cards[i]
         const slot = L.slot[i]
-        const t = calm ? seg(p, PHASE.calmIn[0], PHASE.calmIn[1]) : gridCard(p, i)
+        const t = gridCard(p, Math.min(i, landingProjects.length - 1))
         if (t <= 0) {
+          setCardInteractive(el, false)
           el.style.opacity = "0"
           continue
         }
         const img = el.firstElementChild as HTMLElement
         const cap = el.lastElementChild as HTMLElement
-        if (calm) {
-          el.style.opacity = String(t)
-          el.style.transform = "translate(" + px(slot.x) + "," + px(baseY + slot.y) + ")"
-          img.style.width = px(L.tw)
-          img.style.height = px(L.th)
-          cap.style.opacity = "1"
-          continue
-        }
         // from the top edge, where the ribbon left, larger and tipped back
         const k = 1 - t
         const grow = 1 + 0.4 * k
@@ -321,6 +327,7 @@ export function WorkReel() {
         else fromY = -h * 1.05
         const x = sx + (fromX - sx) * k
         const y = sy + (fromY - sy) * k
+        setCardInteractive(el, t === 1 && y + h / 2 > 0 && y + h / 2 < H)
         img.style.width = px(w)
         img.style.height = px(h)
         el.style.width = px(w)
@@ -333,9 +340,7 @@ export function WorkReel() {
 
     // Draw only while scrolling or catching up to the current scroll position.
     const target = () => {
-      const bounds = root.getBoundingClientRect()
-      const travel = bounds.height - stage.offsetHeight
-      return reduced || travel <= 0 ? 0 : clamp01(-bounds.top / travel)
+      return Math.max(0, Math.min(L.travel, -root.getBoundingClientRect().top))
     }
     let raf = 0
     let last = 0
@@ -344,14 +349,14 @@ export function WorkReel() {
       const dt = last ? Math.min(64, now - last) : 16
       const goal = target()
       cur += (goal - cur) * (1 - Math.exp(-dt / 110))
-      const settled = Math.abs(goal - cur) < 0.0001
+      const settled = Math.abs(goal - cur) < 0.3
       if (settled) cur = goal
       draw()
       last = settled ? 0 : now
       if (!settled) raf = requestAnimationFrame(tick)
     }
     const onScroll = () => {
-      if (raf || reduced) return
+      if (raf) return
       const bounds = root.getBoundingClientRect()
       if (bounds.bottom >= 0 && bounds.top <= innerHeight) raf = requestAnimationFrame(tick)
     }
@@ -359,13 +364,24 @@ export function WorkReel() {
     resize.observe(stage)
     window.addEventListener("scroll", onScroll, { passive: true })
     root.setAttribute("data-ready", "true")
-    cur = target()
     layout()
+    if (window.location.hash === "#work-projects") root.querySelector("#work-projects")?.scrollIntoView()
     return () => {
       cancelAnimationFrame(raf)
       resize.disconnect()
       window.removeEventListener("scroll", onScroll)
       root.removeAttribute("data-ready")
+      root.removeAttribute("data-showing-projects")
+      root.style.removeProperty("--hrh-extra-travel")
+      group.style.visibility = "hidden"
+      for (const element of [l1, l2, port, foot]) element.removeAttribute("style")
+      cards.forEach((card) => {
+        card.removeAttribute("style")
+        card.removeAttribute("tabindex")
+        card.removeAttribute("aria-hidden")
+        card.firstElementChild?.removeAttribute("style")
+        card.lastElementChild?.removeAttribute("style")
+      })
     }
   }, [ready, reduced, greeting, name, direction])
 
@@ -380,52 +396,55 @@ export function WorkReel() {
       ref={rootRef}
       className="hrh-root"
       aria-labelledby="work-title"
+      data-footer-edge-source=""
     >
+      <span id="work-projects" className="hrh-project-anchor" aria-hidden="true" />
       <div ref={stageRef} className="hrh-stage">
-        <div ref={viewRef} className="hrh-view">
-          <div className="hrh-scene">
-            <h1 id="work-title" ref={l1Ref} className="hrh-line" aria-label={greeting + " " + name}>
-              {letters(greeting, 0.08)}
-            </h1>
-            <div ref={portRef} className="hrh-port">
-              <Image src={profile.portrait} alt="" fill unoptimized priority sizes="180px" draggable={false} />
-            </div>
-            <div ref={l2Ref} className="hrh-line hrh-line-accent" aria-hidden="true">
-              {letters(name, 0.3)}
-            </div>
-            <div ref={groupRef} className="hrh-group" aria-hidden="true" style={{ visibility: "hidden" }}>
-              <div ref={screwRef} className="hrh-screw">
-                {ribbon.flatMap((pr, i) =>
-                  Array.from({ length: HELIX.slices * 2 }, (_, j) => (
-                    <div key={i + "-" + j} className="hrh-slice" style={{ backgroundImage: "url(" + JSON.stringify(pr.image) + ")" }} />
-                  )),
-                )}
+        <div className="hrh-intro">
+          <div ref={viewRef} className="hrh-view">
+            <div className="hrh-scene">
+              <h1 id="work-title" ref={l1Ref} className="hrh-line" aria-label={greeting + " " + name}>
+                {letters(greeting, 0.08)}
+              </h1>
+              <div ref={portRef} className="hrh-port">
+                <Image src={profile.portrait} alt="" fill unoptimized priority sizes="180px" draggable={false} />
+              </div>
+              <div ref={l2Ref} className="hrh-line hrh-line-accent" aria-hidden="true">
+                {letters(name, 0.3)}
+              </div>
+              <div ref={groupRef} className="hrh-group" aria-hidden="true" style={{ visibility: "hidden" }}>
+                <div ref={screwRef} className="hrh-screw">
+                  {ribbon.flatMap((pr, i) =>
+                    Array.from({ length: HELIX.slices * 2 }, (_, j) => (
+                      <div key={i + "-" + j} className="hrh-slice" style={{ backgroundImage: "url(" + JSON.stringify(pr.image) + ")" }} />
+                    )),
+                  )}
+                </div>
               </div>
             </div>
           </div>
+          <div ref={footRef} className="hrh-intro-note">
+            <p className="hrh-bio hrh-fade">{copy.workIntro}</p>
+          </div>
         </div>
 
-        <div ref={gridRef} aria-hidden="true" className="hrh-grid">
-          {tiles.map((pr, i) => (
-            <div key={i} className="hrh-card">
-              <div className="hrh-card-img">
-                <Image src={pr.image} alt="" fill unoptimized sizes="(max-width: 719px) 50vw, 420px" draggable={false} />
-              </div>
-              <div className="hrh-cap" style={{ opacity: 0 }}>
-                <span>{pr.title}</span>
-              </div>
-            </div>
+        <ul ref={gridRef} className="hrh-grid" role="list" aria-label={copy.workBrowse}>
+          {galleryProjects.map((pr) => (
+            <li key={pr.image}>
+              <a className="hrh-card" href={pr.href}
+                target={pr.previewOnly ? undefined : "_blank"}
+                rel={pr.previewOnly ? undefined : "noopener noreferrer"}>
+                <div className="hrh-card-img">
+                  <Image src={pr.image} alt="" fill unoptimized sizes="(max-width: 719px) 50vw, 420px" draggable={false} />
+                </div>
+                <div className="hrh-cap">
+                  <bdi>{pr.title}</bdi>
+                  {pr.previewOnly ? <span>{copy.projectPreview}</span> : <span aria-hidden="true">↗</span>}
+                </div>
+              </a>
+            </li>
           ))}
-        </div>
-
-        <div ref={footRef} className="hrh-foot">
-          <p className="hrh-bio hrh-fade">{copy.workIntro}</p>
-          
-        </div>
-
-        <a className="hrh-browse" href="#work-projects">
-          {copy.workBrowse}<ArrowDown size={16} aria-hidden="true" />
-        </a>
+        </ul>
       </div>
     </section>
   )

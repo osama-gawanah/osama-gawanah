@@ -50,7 +50,11 @@ var u = class extends HTMLElement {
                     const { n: engine } = await import("./work-scene.js");
                     return engine;
                 }, __vite__mapDeps([0, 1]));
-                if (this.isConnected && !r.matches) await start(this, JSON.parse(i.textContent || "null"));
+                if (this.isConnected && !r.matches) {
+                    const config = JSON.parse(i.textContent || "null");
+                    const hasImageSources = Object.keys(config.sources ?? {}).length > 0;
+                    await start(this, config, { images: hasImageSources });
+                }
             } catch {
                 if (this.isConnected) fallback();
             }

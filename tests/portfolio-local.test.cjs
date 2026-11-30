@@ -23,8 +23,9 @@ function loadTS(relative) {
   instance.paths = Module._nodeModulePaths(path.dirname(filename));
   const originalRequire = instance.require.bind(instance);
   instance.require = name => {
-    if (name === 'next/image') return props => React.createElement('img', Object.fromEntries(Object.entries(props).filter(([key]) => key !== 'unoptimized')));
+    if (name === 'next/image') return ({ fill, priority, unoptimized, ...props }) => React.createElement('img', props);
     if (name === 'next/script') return () => null;
+    if (name.endsWith('.css')) return {};
     if (name === 'next-themes') return { useTheme: () => ({ resolvedTheme: 'dark' }) };
     if (name.endsWith('portfolio-shell')) return { useContact: () => () => {} };
     if (name.startsWith('@/') || name.startsWith('.')) {
@@ -82,7 +83,7 @@ test('work section renders projects and all motion configuration without an API 
   const gallery = nodes.find(n => n.tagName === 'coil-gallery');
   const poster = nodes.find(n => attr(n, "data-cg") === "poster");
   const posterRows = poster.childNodes.filter(n => n.tagName === "li");
-  assert.ok(posterRows.length >= 2);
+  assert.equal(posterRows.length, 6);
   assert.match(attr(gallery, 'class'), /\bcg-container\b/);
   assert.equal(attr(gallery, 'classname'), undefined);
   const config = JSON.parse(nodes.find(n => n.tagName === 'script').childNodes[0].value);
@@ -98,6 +99,7 @@ test('work section renders projects and all motion configuration without an API 
   for (const breakpoint of ['desktop', 'tablet', 'phone']) {
     const settings = config.props[breakpoint];
     assert.equal(settings.projects.length, posterRows.length);
+    if (breakpoint === "phone") assert.ok(Math.abs((settings.projects.length + settings.scroll.coilIn + settings.scroll.outro) * settings.scroll.cardStep - 4.32) < 1e-9);
     assert.deepEqual(settings.projects.map(project => project.link), homepageLinks);
     assert.equal(settings.springs.centreHz, 5.5);
     assert.equal(settings.reel.turn, .51);
@@ -110,10 +112,12 @@ test('work section renders projects and all motion configuration without an API 
   assert.deepEqual(config.sources, {});
 });
 
-test('the full project grid links each card to its project or local preview', () => {
-  const { ProjectGrid } = loadTS('src/components/portfolio/work-gallery.tsx');
-  const nodes = walk(parseFragment(renderToStaticMarkup(React.createElement(ProjectGrid))));
-  const cards = nodes.filter(node => node.tagName === 'a');
+test('the work reel renders all project links once in one list', () => {
+  const { WorkReel } = loadTS('src/components/portfolio/work-reel.tsx');
+  const nodes = walk(parseFragment(renderToStaticMarkup(React.createElement(WorkReel))));
+  const grids = nodes.filter(node => node.tagName === 'ul' && attr(node, 'class') === 'hrh-grid');
+  assert.equal(grids.length, 1);
+  const cards = walk(grids[0]).filter(node => node.tagName === 'a');
   assert.equal(cards.length, owner.projects.length);
   cards.forEach((card, index) => {
     const project = owner.projects[index];

@@ -15,6 +15,8 @@ export const projects = owner.projects.map(project => ({
   featured: project.featured === true,
 }));
 export const featuredProjects = projects.filter(project => project.featured);
+// Six cards keep the original reel length and put the portrait handoff on time.
+export const homepageReelProjects = featuredProjects.slice(0, 6);
 export const skillGroups = [
  {title: "تطوير الواجهات", skills: ["React", "Next.js", "TypeScript", "JavaScript", "HTML5", "CSS3"], tools: [{name:"React",href:"https://react.dev",mark:"R"},{name:"Next.js",href:"https://nextjs.org",mark:"N"}]},
  {title: "الواجهات والأنظمة", skills: ["Tailwind CSS", "Sass", "Responsive UI", "RTL", "Component Libraries"], tools: [{name:"Tailwind CSS",href:"https://tailwindcss.com",mark:"T"},{name:"TypeScript",href:"https://www.typescriptlang.org",mark:"TS"}]},

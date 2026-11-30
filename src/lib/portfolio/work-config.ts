@@ -1,12 +1,12 @@
 import { messages } from "../../i18n/messages";
 import type { Locale } from "../../i18n/routing";
-import { featuredProjects, profile } from "../../data/portfolio";
+import { homepageReelProjects, profile } from "../../data/portfolio";
 import motion from "../../data/work-motion.json";
 
 export function getWorkConfig(locale: Locale) {
   const copy = messages[locale];
   const content = {
-    projects: featuredProjects.map(project => ({
+    projects: homepageReelProjects.map(project => ({
       title: project.previewOnly ? `${project.title} · ${copy.projectPreview}` : project.title,
       image: { src: project.image, alt: copy.projectAlt + " " + project.title },
       link: project.href,
