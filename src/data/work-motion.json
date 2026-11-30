@@ -1,0 +1,287 @@
+{
+  "desktop": {
+    "line1": "أعمــــــــــــال.",
+    "line2": "مـــــــخــــتارة",
+    "headlineFont": {
+      "fontFamily": "\"VEXA\", \"thmanyah sans Black\", \"thmanyah sans Black Placeholder\", sans-serif",
+      "fontFeatureSettings": "'ss01' on, 'ss03' on, 'ss04' on, 'ss05' on, 'ss07' on, 'ss08' on, 'swsh' on, 'salt' on, 'frac' on, 'dlig' on",
+      "fontStyle": "normal",
+      "fontWeight": 400,
+      "letterSpacing": "0em",
+      "lineHeight": "1.3em"
+    },
+    "captionFont": {
+      "fontFamily": "\"thmanyah sans Medium\", \"thmanyah sans Medium Placeholder\", sans-serif",
+      "fontFeatureSettings": "normal",
+      "fontSize": "15px",
+      "fontStyle": "normal",
+      "fontWeight": 500,
+      "letterSpacing": "0em",
+      "lineHeight": "1.4em"
+    },
+    "direction": "rtl",
+    "background": "var(--token-42f80aff-dba9-4139-a7fa-d3b714fb3c4c, rgb(255, 252, 252))",
+    "ink": "var(--token-a144ca9a-12e3-46e4-b229-581c790c0a65)",
+    "accent": "var(--token-ba29992b-4f8c-4e6e-9e92-7c4bd5ae51a1)",
+    "ending": "testimonial",
+    "quoteColor": "#1228e0",
+    "flyTo": "about-portrait",
+    "preset": "custom",
+    "noise": 0.09,
+    "card": {
+      "shape": "16:9",
+      "print": 0.65,
+      "printTall": 0.51,
+      "corner": 0.04,
+      "ribbon": 0.78,
+      "centreBend": 0.63
+    },
+    "reel": {
+      "turn": 0.51,
+      "rise": 0.2,
+      "gap": -0.23,
+      "bleed": 1,
+      "round": 1.29
+    },
+    "depth": {
+      "fade": 1,
+      "blur": 5,
+      "profile": 0.02,
+      "wash": 0.11
+    },
+    "scroll": {
+      "cardStep": 0.6,
+      "coilIn": 1.7,
+      "outro": 1.4,
+      "smooth": 0.1,
+      "sheetWidth": 0.86,
+      "sheetTall": 0.4
+    },
+    "material": {
+      "sheen": 0.11,
+      "sharpness": 41,
+      "fresnel": 0.5,
+      "shutter": 0.85,
+      "taps": 7
+    },
+    "springs": {
+      "film": 1,
+      "centreHz": 5.5,
+      "edgeHz": 1.9,
+      "centreZeta": 0.38,
+      "edgeZeta": 0.32,
+      "give": 0.2
+    },
+    "speed": {
+      "tension": 2.2,
+      "lean": 0.36,
+      "twist": 0.26,
+      "settle": 10
+    },
+    "performance": {
+      "quality": 1,
+      "maxDpr": 2,
+      "idleFps": 30
+    },
+    "effects": {
+      "motionBlur": true,
+      "springs": true,
+      "float": true,
+      "hideLead": true,
+      "hideWrap": true
+    },
+    "style": {
+      "width": "100%"
+    }
+  },
+  "tablet": {
+    "line1": "أعمــــــــــــال.",
+    "line2": "مـــــــخــــتارة",
+    "headlineFont": {
+      "fontFamily": "\"VEXA\", \"thmanyah sans Black\", \"thmanyah sans Black Placeholder\", sans-serif",
+      "fontFeatureSettings": "'ss01' on, 'ss03' on, 'ss04' on, 'ss05' on, 'ss07' on, 'ss08' on, 'swsh' on, 'salt' on, 'frac' on, 'dlig' on",
+      "fontStyle": "normal",
+      "fontWeight": 400,
+      "letterSpacing": "0em",
+      "lineHeight": "1.3em"
+    },
+    "captionFont": {
+      "fontFamily": "\"thmanyah sans Medium\", \"thmanyah sans Medium Placeholder\", sans-serif",
+      "fontFeatureSettings": "normal",
+      "fontSize": "15px",
+      "fontStyle": "normal",
+      "fontWeight": 500,
+      "letterSpacing": "0em",
+      "lineHeight": "1.4em"
+    },
+    "direction": "rtl",
+    "background": "var(--token-42f80aff-dba9-4139-a7fa-d3b714fb3c4c, rgb(255, 252, 252))",
+    "ink": "var(--token-a144ca9a-12e3-46e4-b229-581c790c0a65)",
+    "accent": "var(--token-ba29992b-4f8c-4e6e-9e92-7c4bd5ae51a1)",
+    "ending": "testimonial",
+    "quoteColor": "#1228e0",
+    "flyTo": "about-portrait",
+    "preset": "custom",
+    "noise": 0.09,
+    "card": {
+      "shape": "16:9",
+      "print": 0.65,
+      "printTall": 0.51,
+      "corner": 0.04,
+      "ribbon": 0.78,
+      "centreBend": 0.63
+    },
+    "reel": {
+      "turn": 0.51,
+      "rise": 0.2,
+      "gap": -0.23,
+      "bleed": 1,
+      "round": 1.29
+    },
+    "depth": {
+      "fade": 1,
+      "blur": 5,
+      "profile": 0.02,
+      "wash": 0.11
+    },
+    "scroll": {
+      "cardStep": 0.6,
+      "coilIn": 1.7,
+      "outro": 1.4,
+      "smooth": 0.1,
+      "sheetWidth": 0.86,
+      "sheetTall": 0.4
+    },
+    "material": {
+      "sheen": 0.11,
+      "sharpness": 41,
+      "fresnel": 0.5,
+      "shutter": 0.85,
+      "taps": 7
+    },
+    "springs": {
+      "film": 1,
+      "centreHz": 5.5,
+      "edgeHz": 1.9,
+      "centreZeta": 0.38,
+      "edgeZeta": 0.32,
+      "give": 0.2
+    },
+    "speed": {
+      "tension": 2.2,
+      "lean": 0.36,
+      "twist": 0.26,
+      "settle": 10
+    },
+    "performance": {
+      "quality": 1,
+      "maxDpr": 2,
+      "idleFps": 30
+    },
+    "effects": {
+      "motionBlur": true,
+      "springs": true,
+      "float": true,
+      "hideLead": true,
+      "hideWrap": true
+    },
+    "style": {
+      "width": "100%"
+    }
+  },
+  "phone": {
+    "line1": "أعمــــــــــــال.",
+    "line2": "مـــــــخــــتارة",
+    "headlineFont": {
+      "fontFamily": "\"VEXA\", \"thmanyah sans Black\", \"thmanyah sans Black Placeholder\", sans-serif",
+      "fontFeatureSettings": "'ss01' on, 'ss03' on, 'ss04' on, 'ss05' on, 'ss07' on, 'ss08' on, 'swsh' on, 'salt' on, 'frac' on, 'dlig' on",
+      "fontStyle": "normal",
+      "fontWeight": 400,
+      "letterSpacing": "0em",
+      "lineHeight": "1.3em"
+    },
+    "captionFont": {
+      "fontFamily": "\"thmanyah sans Medium\", \"thmanyah sans Medium Placeholder\", sans-serif",
+      "fontFeatureSettings": "normal",
+      "fontSize": "15px",
+      "fontStyle": "normal",
+      "fontWeight": 500,
+      "letterSpacing": "0em",
+      "lineHeight": "1.4em"
+    },
+    "direction": "rtl",
+    "background": "var(--token-42f80aff-dba9-4139-a7fa-d3b714fb3c4c, rgb(255, 252, 252))",
+    "ink": "var(--token-a144ca9a-12e3-46e4-b229-581c790c0a65)",
+    "accent": "var(--token-ba29992b-4f8c-4e6e-9e92-7c4bd5ae51a1)",
+    "ending": "testimonial",
+    "quoteColor": "#1228e0",
+    "flyTo": "about-portrait",
+    "preset": "custom",
+    "noise": 0.09,
+    "card": {
+      "shape": "16:9",
+      "print": 0.63,
+      "printTall": 0.95,
+      "corner": 0.04,
+      "ribbon": 0.78,
+      "centreBend": 0.63
+    },
+    "reel": {
+      "turn": 0.51,
+      "rise": 0.2,
+      "gap": -0.23,
+      "bleed": 1,
+      "round": 1.29
+    },
+    "depth": {
+      "fade": 1,
+      "blur": 5,
+      "profile": 0.02,
+      "wash": 0.11
+    },
+    "scroll": {
+      "cardStep": 0.6,
+      "coilIn": 0.4,
+      "outro": 0.8,
+      "smooth": 0.1,
+      "sheetWidth": 0.86,
+      "sheetTall": 0.4
+    },
+    "material": {
+      "sheen": 0.11,
+      "sharpness": 41,
+      "fresnel": 0.5,
+      "shutter": 0.85,
+      "taps": 7
+    },
+    "springs": {
+      "film": 1,
+      "centreHz": 5.5,
+      "edgeHz": 1.9,
+      "centreZeta": 0.38,
+      "edgeZeta": 0.32,
+      "give": 0.2
+    },
+    "speed": {
+      "tension": 2.2,
+      "lean": 0.36,
+      "twist": 0.26,
+      "settle": 10
+    },
+    "performance": {
+      "quality": 1,
+      "maxDpr": 2,
+      "idleFps": 30
+    },
+    "effects": {
+      "motionBlur": true,
+      "springs": true,
+      "float": true,
+      "hideLead": true,
+      "hideWrap": true
+    },
+    "style": {
+      "width": "100%"
+    }
+  }
+}

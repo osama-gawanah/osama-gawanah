@@ -1,10 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  images: {
-    domains: [
-      "api.microlink.io", // Microlink Image Preview
-    ],
-  },
+  distDir: process.env.PORTFOLIO_VERIFY_DIR || ".next",
+  typescript: { tsconfigPath: process.env.PORTFOLIO_VERIFY_TSCONFIG || "tsconfig.json" },
+  images: { domains: ["api.microlink.io"] },
 };
-
 export default nextConfig;

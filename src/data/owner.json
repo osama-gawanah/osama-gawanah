@@ -1,0 +1,371 @@
+{
+  "name": "Osama Gawanah",
+  "initials": "OG",
+  "url": "https://osamagawanah.com",
+  "location": "Gaza, Palestine",
+  "locationLink": "https://www.google.com/maps/place/gaza",
+  "description": "I am a skilled Frontend Developer with 4+ years of experience in web development. My expertise lies in crafting user-friendly and visually appealing interfaces using HTML, CSS, JavaScript, React, Next.js, and more.",
+  "summary": "I am a skilled Frontend Developer with 4+ years of experience in web development. My expertise lies in crafting user-friendly and visually appealing interfaces using HTML, CSS, JavaScript, React, Next.js, and more. With a keen eye for design and a strong understanding of user experience principles, I am proficient in translating UI/UX designs into responsive and interactive web applications. I am passionate about staying updated with the latest trends and technologies in frontend development to deliver cutting-edge solutions.",
+  "avatarUrl": "/me.png",
+  "skills": [
+    "React",
+    "Next.js",
+    "HTML5",
+    "CSS3",
+    "Sass",
+    "Redux",
+    "MobX",
+    "Zustand",
+    "React Query",
+    "GraphQL",
+    "Tailwind",
+    "Bootstrap",
+    "Next UI",
+    "JavaScript",
+    "TypeScript"
+  ],
+  "contact": {
+    "email": "osama.gawanah@gmail.com",
+    "tel": "+972567008908",
+    "social": {
+      "WhatsApp": {
+        "name": "WhatsApp",
+        "url": "https://wa.me/972567008908",
+        "navbar": true
+      },
+      "LinkedIn": {
+        "name": "LinkedIn",
+        "url": "https://www.linkedin.com/in/osama-jawana/",
+        "navbar": true
+      },
+      "email": {
+        "name": "Send Email",
+        "url": "mailto:osama.gawanah@gmail.com",
+        "navbar": false
+      }
+    }
+  },
+  "work": [
+    {
+      "company": "Mlsoon",
+      "href": "https://mlsoon.sa",
+      "badges": [],
+      "location": "Remote",
+      "title": "Lead Frontend Developer",
+      "logoUrl": "/works/logo-small-ltr.svg",
+      "start": "February 2026",
+      "end": null,
+      "description": "Fully responsible for the entire frontend of Mlsoon, an AI-powered e-commerce SaaS platform, across all three of its systems. Owning each one end-to-end and building it from scratch: a Super Admin panel for managing tenants, subscriptions, and platform-wide operations; a Vendor dashboard for running stores, products, orders, customers, and marketing; and a Customer-facing shop for browsing and checkout. Defining the shared frontend architecture, design system, and component library used across all three. Integrating AI agents that handle selling, customer follow-ups, and automated product and content creation. Implementing multi-channel selling across a web store, WhatsApp, and social media, alongside multi-language support, analytics dashboards, and payment integration through Paymob."
+    },
+    {
+      "company": "BitLab",
+      "href": "https://theinnolab.co",
+      "badges": [],
+      "location": "Remote",
+      "title": "Front End Developer",
+      "logoUrl": "/bitlab.jpg",
+      "start": "May 2025",
+      "end": "February 2026",
+      "description": "Worked on AI-powered clinic management platforms designed to streamline medical operations and automate daily tasks. Built Admin Dashboards from scratch with a focus on clarity, usability, and smooth navigation. Developed dynamic UI components for managing doctors, appointments, patient records, schedules, and AI-generated insights. Integrated frontend with AI services to display automated reports, predictions, and smart recommendations. Ensured dashboards were fully responsive and optimized for high performance and scalability."
+    },
+    {
+      "company": "The Innovation Lab",
+      "href": "https://theinnolab.co",
+      "badges": [],
+      "location": "Remote",
+      "title": "Front End Developer",
+      "logoUrl": "/theinnolab.jpg",
+      "start": "December 2024",
+      "end": "August 2025",
+      "description": "Participated in developing digital platforms using Next.js. Collaborated with a Backend Engineer to integrate GraphQL APIs efficiently. Focused on creating clean, maintainable, and scalable frontend code."
+    },
+    {
+      "company": "DASH",
+      "href": "https://dash.ps",
+      "badges": [],
+      "location": "Gaza",
+      "title": "Front End Developer",
+      "logoUrl": "/dash.jpg",
+      "start": "July 2022",
+      "end": "February 2026",
+      "description": "Worked on multiple high-quality front-end projects, maintaining a responsible and professional approach. Adding value through clear communication and attention to details."
+    }
+  ],
+  "education": [
+    {
+      "school": "Azhar University of Gaza (AUG)",
+      "href": "https://www.alazhar.edu.ps",
+      "degree": "Bachelor's Degree in Computer Systems Engineering",
+      "logoUrl": "/aug.jpg",
+      "start": "September 2020",
+      "end": "September 2025"
+    }
+  ],
+  "projects": [
+    {
+      "title": "Mlsoon AI Commerce",
+      "href": "https://mlsoon.sa",
+      "dates": "February 2026 - Present",
+      "active": true,
+      "description": "Mlsoon is an AI-powered e-commerce SaaS platform that gives every merchant a complete digital team to sell, market, and create professional content in nine languages — all from a phone. I am fully responsible for the entire frontend across all three of the platform's systems, owning each end-to-end and building it from scratch: a Super Admin panel for managing tenants, subscriptions, plans, and platform-wide operations; a Vendor dashboard for running stores, products, orders, customers, and marketing; and a Customer-facing shop for browsing and checkout — plus the shared frontend architecture, design system, and component library behind all three. Integrated AI agents that sell, negotiate, design product images, run marketing campaigns, follow up with customers, and monitor performance around the clock. Built multi-channel selling across a web store, WhatsApp, and social media, with automatic content translation, scheduled social posting, conversation tracking, sales analytics, SEO and Google Maps management, coupons, and shipping. Integrated local payments through Paymob (mada, Visa, Mastercard, Apple Pay). Began development in February 2026 and continue to actively build and expand the platform.",
+      "technologies": [
+        "Next.js",
+        "TypeScript",
+        "React",
+        "TailwindCSS",
+        "REST API",
+        "OpenAI",
+        "Anthropic",
+        "WhatsApp API",
+        "Paymob"
+      ],
+      "links": [],
+      "image": "/works/mlsoon.png",
+      "video": "",
+      "imageView": "/view-mlsoon.png"
+    },
+    {
+      "title": "Saud bin Abdulmajeed",
+      "href": "https://saudbinabdulmajeed.com/",
+      "dates": "June 2026",
+      "active": true,
+      "description": "A bilingual personal portfolio for Saud bin Abdulmajeed, a Saudi composer and researcher of traditional Arabian Peninsula music. Built the site end-to-end: an About section introducing his training in Eastern music, a 16-year chronological Journey timeline covering his milestones from 2007 to today, a Listen section linking his compositions across Spotify, Apple Music, Anghami, Deezer, and Amazon Music, and a Contact form for commissions, collaborations, and research inquiries. Designed on a dark editorial theme with a custom design-token system, full Arabic/English localization with RTL and LTR layouts, SEO metadata and hreflang alternates, and a smooth animated, fully responsive experience.",
+      "technologies": [
+        "Next.js",
+        "TypeScript",
+        "React",
+        "TailwindCSS",
+        "Framer Motion",
+        "i18n / RTL",
+        "SEO"
+      ],
+      "links": [],
+      "image": "/works/saud.svg",
+      "video": "",
+      "imageView": "/works/saud.svg"
+    },
+    {
+      "title": "OND — Oud & Darbuka",
+      "href": "https://web.oudanddarbuka.com/",
+      "dates": "June 2026",
+      "active": true,
+      "description": "OND is the largest live Arabic rhythm app, with 400+ studio-quality rhythms, 500,000+ musicians, and the #1 spot among paid music apps on the App Store. I built the web side of the product: a marketing landing page and the full web-app dashboard that mirrors the iOS and Android experience. The landing page covers the feature showcase, subscription tiers, store links, and testimonials. The dashboard delivers the rhythm library with search and filtering, a detailed song library, playback with speed and pitch control that keeps the rhythm intact, AI-powered stem separation to isolate drums or vocals from any track, audio extraction from video, progress tracking, and full account, authentication, and subscription management. Built RTL-first with Arabic and English support, responsive across devices.",
+      "technologies": [
+        "Next.js",
+        "TypeScript",
+        "React",
+        "TailwindCSS",
+        "REST API",
+        "React Query",
+        "Zustand",
+        "Web Audio API",
+        "i18n / RTL"
+      ],
+      "links": [],
+      "image": "/works/ond.svg",
+      "video": "",
+      "imageView": "/works/ond.svg"
+    },
+    {
+      "title": "RETM | رتم",
+      "href": "https://retm.app",
+      "dates": "June 2026",
+      "active": true,
+      "description": "RETM is a smart rhythm platform for Arabic music, available as a web app and a native iOS app. It gives musicians a large library of modern and rare Arabic rhythms with full control over tempo and rhythm transitions, so they can perform and practice without needing a live band. Built the multilingual (Arabic/English) RTL-first web experience with Next.js and TailwindCSS, including light/dark theming, the marketing site, the rhythm library, a lyrics section, authentication flows, and the user dashboard. The product bundles a metronome, a tuner with Arabic instructions, a recorder with audio effects, an AI-assisted practice experience, RETM Academy for learning, and the first organized Arabic community for sharing rhythms.",
+      "technologies": [
+        "Next.js",
+        "TypeScript",
+        "React",
+        "TailwindCSS",
+        "REST API",
+        "Radix UI",
+        "Framer Motion",
+        "i18n / RTL"
+      ],
+      "links": [],
+      "image": "/works/retm.svg",
+      "video": "",
+      "imageView": "/works/retm.svg"
+    },
+    {
+      "title": "QSE Cloud Platform",
+      "href": "https://cloud.qse.group/auth/login",
+      "dates": "May 2025 - December 2025",
+      "active": true,
+      "description": "One of the most powerful projects I worked on this year. Built using a Monorepo structure, this comprehensive file management and storage system is inspired by Google Drive's File System architecture, with a strong focus on data security through Encryption & Decryption mechanisms. The platform features an advanced file management system with end-to-end encryption and decryption to ensure the highest levels of data security. Built comprehensive dashboards supporting both Tenant Admin and Super Admin roles with granular permission management. Implemented a quota system for each user to control storage limits and usage. Integrated a payment gateway using Stripe for managing subscriptions, billing, and storage limits. Developed modern, responsive interfaces for uploading, storing, organizing, and sharing files securely with real-time progress tracking and live storage usage updates.",
+      "technologies": [
+        "React",
+        "TypeScript",
+        "TailwindCSS",
+        "REST API",
+        "Socket.io",
+        "React Query",
+        "Zustand",
+        "Stripe"
+      ],
+      "links": [],
+      "image": "/works/qse.svg",
+      "video": "",
+      "imageView": "/qse-view.png"
+    },
+    {
+      "title": "AirClinc AI",
+      "href": "https://app.airclinic.ai/login",
+      "dates": "May 2025 - December 2025",
+      "active": true,
+      "description": "Built using Laravel, worked on a dental-practice management platform powered by AI, designed to automate patient interactions and streamline operations. Developed admin/dashboard interfaces for managing appointments, patient inquiries, and practice analytics. Integrated AI receptionist capabilities that handle 24/7 phone calls, route calls intelligently, schedule appointments, and answer common patient questions. Linked the front end with real-time scheduling system that syncs with major Practice Management Systems (PMS) such as Dentrix, Open Dental, Eaglesoft, and more. Built UI components showing real-time analytics and reporting on practice performance, patient call volume, and appointment metrics. Ensured the platform meets high security and compliance standards (HIPAA), for safe handling of patient data.",
+      "technologies": [
+        "Laravel",
+        "Bootstrap",
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "REST API"
+      ],
+      "links": [],
+      "image": "/works/airclinc.svg",
+      "video": "",
+      "imageView": "/airclinic-view.png"
+    },
+    {
+      "title": "Smart AI Platform",
+      "href": "https://www.get-smart.co/",
+      "dates": "August 2025 - January 2026",
+      "active": true,
+      "description": "A platform providing AI-powered data analysis services. Connected to databases to enable the AI to generate reports, statistics, and charts. Developed interactive and clear interfaces to present analytical results to users. Used Next.js to build a fast, modern, and high-performance frontend.",
+      "technologies": [
+        "Next.js",
+        "TypeScript",
+        "React",
+        "GraphQL",
+        "TailwindCSS"
+      ],
+      "links": [],
+      "image": "/works/smart.svg",
+      "video": "",
+      "imageView": "/smart-view.png"
+    },
+    {
+      "title": "Jissr Platform",
+      "href": "https://dev.jissr.co/",
+      "dates": "December 2024 - August 2025",
+      "active": false,
+      "description": "A platform connecting contractors, suppliers, and real estate developers to achieve effective and fast partnerships. Developed the frontend entirely using Next.js. Integrated the platform with GraphQL Backend in collaboration with a backend engineer. Designed an intuitive and user-friendly interface tailored for the construction and real estate sector.",
+      "technologies": [
+        "Next.js",
+        "TypeScript",
+        "React",
+        "GraphQL",
+        "TailwindCSS"
+      ],
+      "links": [],
+      "image": "/works/jissr.svg",
+      "video": "",
+      "imageView": "/jissr-view.png"
+    },
+    {
+      "title": "Historic Jeddah",
+      "href": "https://visitalbalad.com/",
+      "dates": "July 2024 - September 2024",
+      "active": false,
+      "description": "Built using Angular, contributed to the development of the Visit Al-Balad website, which promotes the historic district of Jeddah (Al Balad). Led work on several UI components and pages. Implemented interactive maps and content modules to highlight heritage sites, markets, historic houses, and cultural points of interest. Ensured responsive design and performance optimization to deliver a smooth user experience across devices.",
+      "technologies": [
+        "Angular",
+        "TypeScript",
+        "JavaScript",
+        "REST API",
+        "HTML5",
+        "CSS3",
+        "Sass"
+      ],
+      "links": [],
+      "image": "/works/jeddah.svg",
+      "video": "",
+      "imageView": "/jeddah-view.png"
+    },
+    {
+      "title": "Noon Alif Yaa",
+      "href": "https://www.ay.sa",
+      "dates": "July 2025 - December 2025",
+      "active": true,
+      "description": "A leading digital transformation partner specializing in comprehensive digital and marketing services. Services include web & mobile development, AI-powered solutions, cloud infrastructure, digital marketing, and brand identity. Founded in 2007 (originally named 'EDesign'), the company has grown to serve clients across more than 20 countries. They emphasize innovation, quality, transparency, and sustainability, while anchoring their brand identity in Arab cultural values. Actively supports Saudi Arabia's Vision 2030 by helping organizations digitally transform and scale.",
+      "technologies": [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "TailwindCSS",
+        "REST API",
+        "Zustand"
+      ],
+      "links": [],
+      "image": "/works/Noon.svg",
+      "video": "",
+      "imageView": "/noon-view.png"
+    },
+    {
+      "title": "Alesayi",
+      "href": "https://www.aecksa.com/",
+      "dates": "July 2022 - August 2022",
+      "active": false,
+      "description": "An online store is a platform on the internet used to sell products and services. Customers can browse the offered products or services, choose what they find suitable for their needs, add it to the shopping cart, and complete the purchase process online. The online store provides an easy-to-use interface for customers to browse products and their information, as well as secure and reliable payment methods. The success of an online store relies on the smooth and convenient shopping experience it provides to customers, in addition to the quality of the products or services offered and excellent customer service. Led the development from inception with a team of two members, ensuring timely delivery.",
+      "technologies": [
+        "Laravel",
+        "Bootstrap",
+        "HTML5",
+        "CSS3",
+        "JavaScript"
+      ],
+      "links": [],
+      "image": "/works/alesayi.svg",
+      "video": "",
+      "imageView": "/alesayi-view.png"
+    },
+    {
+      "title": "Boka",
+      "href": "https://boka.co/",
+      "dates": "July 2022 - September 2022",
+      "active": false,
+      "description": "Co-created Boka, a marketplace connecting clients who are looking to book beauty, health, and wellness appointments with businesses and providers.",
+      "technologies": [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "TailwindCSS"
+      ],
+      "links": [],
+      "image": "/works/booka.svg",
+      "video": "",
+      "imageView": "/boka-view.png"
+    },
+    {
+      "title": "Limelite",
+      "href": "https://play.google.com/store/apps/details?id=com.spotlite&hl=en",
+      "dates": "July 2022",
+      "active": false,
+      "description": "Co-created a web and mobile application platform that connects customers, employees, and storytellers to deliver authentic marketing and entertainment experiences. The web application consists of a comprehensive dashboard for managing the platform. Developed the mobile app using React Native and the web dashboard using Next.js. Led the development from inception with a team of four members, ensuring timely delivery.",
+      "technologies": [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "TailwindCSS",
+        "REST API",
+        "React Native"
+      ],
+      "links": [],
+      "image": "/limelite-view-2.svg",
+      "video": "",
+      "imageView": "/limelite-view-2.svg"
+    }
+  ],
+  "hackathons": [],
+  "nameAr": "أسامة جعوانة",
+  "locationAr": "غزة، فلسطين",
+  "title": "Frontend Developer",
+  "titleAr": "مطوّر واجهات أمامية",
+  "portrait": "/images/osama-portrait.png",
+  "intro": "أحوّل الأفكار إلى واجهات سريعة ومتقنة. أبني تجارب رقمية باستخدام React وNext.js، من المواقع الشخصية إلى منصات التجارة والذكاء الاصطناعي.",
+  "statement": "مطوّر واجهات أمامية بخبرة تزيد عن أربع سنوات، أحوّل التصاميم إلى تطبيقات تفاعلية تجمع وضوح التجربة وجودة التنفيذ.",
+  "background": "أطوّر واجهات المواقع والمنصات باستخدام React وNext.js، وأهتم بتفاصيل التفاعل والأداء وتجربة المستخدم على مختلف الأجهزة.",
+  "note": "قدت تطوير الواجهات في Mlsoon عبر لوحة إدارة المنصة ولوحة التاجر والمتجر، وعملت على منصات طبية مدعومة بالذكاء الاصطناعي وحلول لإدارة الملفات والتجارة الإلكترونية.",
+  "footer": "مطوّر واجهات من غزة. أبني مواقع ومنصات رقمية بواجهات واضحة وتفاعلات مدروسة، مع اهتمام بالأداء والتفاصيل."
+}

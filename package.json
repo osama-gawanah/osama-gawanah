@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test:portfolio": "node --experimental-vm-modules --test tests/portfolio-local.test.cjs"
   },
   "dependencies": {
     "@radix-ui/react-avatar": "^1.1.6",
@@ -52,9 +53,10 @@
     "@types/react-dom": "^18.3.6",
     "eslint": "^8.57.1",
     "eslint-config-next": "14.2.4",
-    "postcss": "^8.5.3",
     "tailwindcss": "^3.4.17",
-    "typescript": "^5.8.3"
+    "typescript": "^5.8.3",
+    "parse5": "7.3.0",
+    "postcss": "^8.5.3"
   },
   "packageManager": "npm@10.0.0"
 }

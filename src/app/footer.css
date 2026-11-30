@@ -1,0 +1,36 @@
+/* Local footer: original responsive layout, color bridge, and sand stage. */
+@property --ft-bg{syntax:"<color>";inherits:true;initial-value:#fffcfc}@property --ft-ink{syntax:"<color>";inherits:true;initial-value:#2e2e2e}.portfolio-frame .ft{--ft-bg:var(--token-42f80aff-dba9-4139-a7fa-d3b714fb3c4c,#fffcfc);--ft-ink:var(--token-a144ca9a-12e3-46e4-b229-581c790c0a65,#2e2e2e);--ft-muted:color-mix(in srgb, var(--ft-ink) 60%, var(--ft-bg));--ft-rule:color-mix(in srgb, var(--ft-ink) 14%, transparent);--ft-ghost:color-mix(in srgb, var(--ft-ink) 7%, transparent);--ft-gutter:28px;box-sizing:border-box;background:var(--ft-bg);width:100%;color:var(--ft-ink);text-align:start;-webkit-font-smoothing:antialiased;font-family:thmanyah sans Regular,thmanyah sans Regular Placeholder,sans-serif;font-size:14px;line-height:1.5;transition:--ft-bg .7s,--ft-ink .7s;position:relative}.portfolio-frame .ft[data-dark]{--ft-bg:#000;--ft-ink:#ece8df}.portfolio-frame .ft *,.portfolio-frame .ft :before,.portfolio-frame .ft :after{box-sizing:border-box}.portfolio-frame .ft a{color:inherit;text-decoration:none}.portfolio-frame .ft__stage{isolation:isolate;padding:64px max(var(--ft-gutter), calc((100% - var(--site-max,1700px)) / 2)) 0;flex-direction:column;display:flex;position:relative;overflow:clip}.portfolio-frame .ft__edge{inset-inline:0;top:0;z-index:1;height:var(--ft-edge,var(--footer-edge-height,260px));margin-block:calc(var(--ft-edge,var(--footer-edge-height,260px)) / -2);pointer-events:none;display:none;position:sticky}.portfolio-frame .ft__edge[data-on]{display:block}.portfolio-frame .ft__edge canvas{width:100%;height:100%;display:block}.portfolio-frame .ft__scene{z-index:-1;pointer-events:none;position:absolute;inset:0}.portfolio-frame .ft__grains,.portfolio-frame .ft__grains canvas{width:100%;height:100%;display:block;position:absolute;inset:0}.portfolio-frame .ft__top{flex-wrap:wrap;justify-content:space-between;align-items:start;gap:28px 64px;display:flex}.portfolio-frame .ft__brand{flex:0 460px}.portfolio-frame .ft__logo{align-items:center;gap:10px;font-family:thmanyah sans Bold,thmanyah sans Bold Placeholder,sans-serif;font-size:20px;font-weight:700;line-height:1.4;display:inline-flex}.portfolio-frame .ft__logo img{border-radius:7px;width:28px;height:28px}.portfolio-frame .ft__about{color:var(--ft-muted);text-wrap:pretty;margin:12px 0 0;line-height:1.75}.portfolio-frame .ft__cols{gap:28px 72px;display:flex}.portfolio-frame .ft__label{color:var(--ft-muted);margin:0 0 12px;font-size:12px;font-weight:400;line-height:1.5}.portfolio-frame .ft__list{gap:8px;margin:0;padding:0;list-style:none;display:grid}.portfolio-frame .ft__list a{transition:opacity .2s}.portfolio-frame .ft__list a:hover,.portfolio-frame .ft__list a:focus-visible{opacity:.6}.portfolio-frame .ft__contact{appearance:none;color:var(--token-ba29992b-4f8c-4e6e-9e92-7c4bd5ae51a1,#c9370a);font:inherit;font-synthesis:none;text-align:start;cursor:pointer;background:0 0;border:0;margin:0;padding:0;font-family:thmanyah sans Bold,thmanyah sans Bold Placeholder,sans-serif;font-weight:700;transition:opacity .2s}.portfolio-frame .ft__contact:hover,.portfolio-frame .ft__contact:focus-visible{opacity:.7}.portfolio-frame .ft__base{border-top:1px solid var(--ft-rule);color:var(--ft-muted);flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;margin-top:28px;padding-top:16px;font-size:13px;display:flex}.portfolio-frame .ft__end,.portfolio-frame .ft__social{align-items:center;gap:6px;display:flex}.portfolio-frame .ft__social{margin:0;padding:0;list-style:none}.portfolio-frame .ft__social a,.portfolio-frame .ft__to-top{background:var(--ft-ghost);height:32px;color:var(--ft-ink);border:0;border-radius:999px;justify-content:center;align-items:center;transition:background-color .2s;display:inline-flex}.portfolio-frame .ft__social a{width:32px}.portfolio-frame .ft__social svg{fill:currentColor}.portfolio-frame .ft__social svg.ft__stroke{fill:none;stroke:currentColor;stroke-width:1.6px;stroke-linecap:round;stroke-linejoin:round}.portfolio-frame .ft__to-top{font:inherit;cursor:pointer;gap:6px;padding:0 12px}.portfolio-frame .ft__social a:hover,.portfolio-frame .ft__social a:focus-visible,.portfolio-frame .ft__to-top:hover,.portfolio-frame .ft__to-top:focus-visible{background:color-mix(in srgb, var(--ft-ink) 14%, transparent)}.portfolio-frame .ft__mark-zone{place-items:center;padding:0 0 16px;display:grid}.portfolio-frame .ft__mark{max-width:100%;height:clamp(96px,15svh,144px)}.portfolio-frame .ft__mark picture{display:contents}.portfolio-frame .ft__mark img{object-fit:contain;width:100%;height:100%;display:block}.portfolio-frame .ft[data-live] .ft__mark img{visibility:hidden}.portfolio-frame .ft__floor{flex:0 0 clamp(96px,17svh,170px)}html[data-footer-nav] .site-nav{--token-42f80aff-dba9-4139-a7fa-d3b714fb3c4c:#000;--token-a144ca9a-12e3-46e4-b229-581c790c0a65:#ece8df}@media (width<=809.98px){.portfolio-frame .ft{--ft-gutter:16px}.portfolio-frame .ft__stage{padding-top:48px}.portfolio-frame .ft__brand{flex-basis:100%}.portfolio-frame .ft__about{display:none}.portfolio-frame .ft__cols{flex-wrap:wrap;flex:100%;gap:20px 32px}.portfolio-frame .ft__top{gap:20px}.portfolio-frame .ft__base{margin-top:20px}.portfolio-frame .ft__mark-zone{padding:0 0 12px}.portfolio-frame .ft__mark{height:clamp(80px,12svh,96px)}.portfolio-frame .ft__floor{flex-basis:clamp(80px,13svh,120px)}}@media (prefers-reduced-motion:reduce){.portfolio-frame .ft{transition:none}}html[data-footer-dark] .edge-blur{opacity:0}
+@media print{.portfolio-frame .ft{display:none!important}}
+
+/* Keep the canvases above the footer background in the Next.js page stack. */
+.portfolio-frame > main{position:relative;isolation:isolate;z-index:0}
+.portfolio-frame .ft{isolation:isolate;z-index:1}
+.portfolio-frame .ft__stage{z-index:3}
+.portfolio-frame .ft__scene{z-index:0}
+.portfolio-frame .ft__mark-zone,
+.portfolio-frame .ft__top,
+.portfolio-frame .ft__base,
+.portfolio-frame .ft__floor{position:relative;z-index:1}
+.portfolio-frame .ft__edge{z-index:2}
+
+/* Keep the pixel bridge visible through the entire footer, including the final scroll position. */
+.portfolio-frame .ft{--footer-edge-height:260px;display:flow-root}
+/* Keep the colors stable throughout the transition into the footer. */
+.portfolio-frame .ft:has(> footer-edge[data-on]){
+  --ft-bg:#000;
+  --ft-ink:#ece8df;
+  --footer-edge-upper:var(--paper,#141414);
+  --footer-edge-lower:#000;
+}
+.portfolio-frame .ft:has(> footer-edge[data-on]) .ft__stage{padding-top:max(56px,calc(var(--footer-edge-height)*.24))}
+html[data-footer-edge-visible] .portfolio-frame .portfolio-nav,
+html[data-footer-dark] .portfolio-frame .portfolio-nav{
+  transform:translateY(calc(-100% - 12px));
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+@media (max-width:809.98px){
+  .portfolio-frame .ft{--footer-edge-height:144px}
+  .portfolio-frame .ft:has(> footer-edge[data-on]) .ft__stage{padding-top:36px}
+}

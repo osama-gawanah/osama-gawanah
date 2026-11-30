@@ -1,4 +1,5 @@
 import type { Config } from "tailwindcss";
+import plugin from "tailwindcss/plugin";
 import { fontFamily } from "tailwindcss/defaultTheme";
 
 const config = {
@@ -63,6 +64,7 @@ const config = {
         sm: "calc(var(--radius) - 4px)",
       },
       keyframes: {
+        "hero-enter": { from: { opacity: "0", transform: "translateY(16px)" } },
         "accordion-down": {
           from: { height: "0" },
           to: { height: "var(--radix-accordion-content-height)" },
@@ -103,6 +105,7 @@ const config = {
         },
       },
       animation: {
+        "hero-enter": "hero-enter .9s cubic-bezier(.2,.7,.2,1) both",
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
         marquee: "marquee var(--duration) infinite linear",
@@ -111,7 +114,13 @@ const config = {
       },
     },
   },
-  plugins: [require("tailwindcss-animate"), require("@tailwindcss/typography")],
+  plugins: [require("tailwindcss-animate"), require("@tailwindcss/typography"), plugin(({ addVariant }) => {
+    addVariant("work-static", [".cg.cg--static &", ".cg[data-static] &", "@media (prefers-reduced-motion:reduce)", "@media (scripting:none) and (prefers-reduced-motion:no-preference)"]);
+    addVariant("work-pending", ".cg:not([data-drawn]) &");
+    addVariant("work-focus", ".cg:has(.cg__poster a:focus-visible) &");
+    addVariant("fine-pointer", "@media (hover:hover) and (pointer:fine)");
+    addVariant("coarse-pointer", "@media not all and (hover:hover) and (pointer:fine)");
+  })],
 } satisfies Config;
 
 export default config;

@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "project": {
+    "name": "porfolio",
+    "productType": null,
+    "stack": [
+      "nextjs",
+      "react",
+      "shadcn",
+      "tailwind-v3"
+    ]
+  },
+  "sources": {
+    "tokens": [
+      "src/app/globals.css"
+    ],
+    "components": [
+      "src/components/ui"
+    ],
+    "assets": [
+      "public/images"
+    ],
+    "instructions": []
+  },
+  "design": {
+    "colorMode": "light-and-dark",
+    "colors": {
+      "--background": {
+        "value": "210 11.1% 3.53%",
+        "source": "src/app/globals.css"
+      },
+      "--foreground": {
+        "value": "0 0% 98%",
+        "source": "src/app/globals.css"
+      },
+      "--card-foreground": {
+        "value": "0 0% 98%",
+        "source": "src/app/globals.css"
+      },
+      "--popover-foreground": {
+        "value": "0 0% 98%",
+        "source": "src/app/globals.css"
+      },
+      "--primary": {
+        "value": "0 0% 98%",
+        "source": "src/app/globals.css"
+      },
+      "--primary-foreground": {
+        "value": "0 0% 9%",
+        "source": "src/app/globals.css"
+      },
+      "--secondary": {
+        "value": "0 0% 14.9%",
+        "source": "src/app/globals.css"
+      },
+      "--secondary-foreground": {
+        "value": "0 0% 98%",
+        "source": "src/app/globals.css"
+      },
+      "--muted": {
+        "value": "0 0% 14.9%",
+        "source": "src/app/globals.css"
+      },
+      "--muted-foreground": {
+        "value": "0 0% 63.9%",
+        "source": "src/app/globals.css"
+      },
+      "--accent": {
+        "value": "0 0% 14.9%",
+        "source": "src/app/globals.css"
+      },
+      "--accent-foreground": {
+        "value": "0 0% 98%",
+        "source": "src/app/globals.css"
+      },
+      "--destructive": {
+        "value": "0 62.8% 30.6%",
+        "source": "src/app/globals.css"
+      },
+      "--destructive-foreground": {
+        "value": "0 0% 98%",
+        "source": "src/app/globals.css"
+      },
+      "--border": {
+        "value": "0 0% 14.9%",
+        "source": "src/app/globals.css"
+      },
+      "--ring": {
+        "value": "0 0% 83.1%",
+        "source": "src/app/globals.css"
+      }
+    },
+    "typography": {},
+    "spacing": {},
+    "radius": {
+      "--radius": {
+        "value": "0.5rem",
+        "source": "src/app/globals.css"
+      }
+    },
+    "shadows": {},
+    "motion": {},
+    "density": "unknown"
+  },
+  "components": {
+    "installed": [
+      "animated-theme-toggler",
+      "avatar",
+      "badge",
+      "button",
+      "card",
+      "custom",
+      "dialog",
+      "dropdown-menu",
+      "input",
+      "line-shadow-text",
+      "marquee",
+      "select",
+      "separator",
+      "sheet",
+      "textarea",
+      "tooltip"
+    ],
+    "preferredPrimitives": [
+      "radix-ui"
+    ],
+    "patterns": []
+  },
+  "constraints": {
+    "must": [],
+    "avoid": []
+  },
+  "decisions": [
+    "The /cv route uses a warm paper sheet over the portfolio background, with a centered introduction, grouped skills, a company-logo timeline, and a direct PDF download."
+  ],
+  "evidence": [
+    {
+      "fact": "components.installed",
+      "source": "src/components/ui"
+    },
+    {
+      "fact": "design.colorMode:light-and-dark",
+      "source": "src/app/globals.css"
+    },
+    {
+      "fact": "design.tokens",
+      "source": "src/app/globals.css"
+    },
+    {
+      "fact": "project.stack:nextjs",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:react",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:shadcn",
+      "source": "components.json"
+    },
+    {
+      "fact": "project.stack:tailwind-v3",
+      "source": "package.json"
+    }
+  ],
+  "generatedAt": "2026-11-30T06:49:01.383Z"
+}
