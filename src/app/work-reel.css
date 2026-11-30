@@ -1,0 +1,18 @@
+/* Scroll-driven perspective cards when the phone cannot draw the WebGL reel. */
+@media (max-width:809.98px) and (prefers-reduced-motion:no-preference) {
+  #work .cg[data-mobile-reel] {display:grid}
+  #work [data-mobile-reel] .cg__runway {display:block;height:calc(100svh * var(--mobile-reel-span,4.4))}
+  #work [data-mobile-reel] .cg__frame {position:sticky;top:0;height:100svh;overflow:clip;padding:0 16px;gap:clamp(20px,5svh,44px)}
+  #work [data-mobile-reel] .cg__poster {
+    position:relative;display:block;width:min(74vw,460px);aspect-ratio:1.38;height:auto;
+    margin:0;perspective:700px;isolation:isolate
+  }
+  #work [data-mobile-reel] .cg__poster > li {
+    position:absolute;inset:0;z-index:var(--reel-layer,0);opacity:var(--reel-opacity,0);
+    transform:translate3d(var(--reel-x,0),var(--reel-y,0),var(--reel-depth,0)) rotateY(var(--reel-angle,0));
+    pointer-events:none
+  }
+  #work [data-mobile-reel] .cg__poster > li[data-reel-current] {pointer-events:auto}
+  #work [data-mobile-reel] .cg__poster > li:not([data-reel-current]) a > span {visibility:hidden}
+  #work [data-mobile-reel] .cg__poster img {box-shadow:0 8px 24px #0004}
+}

@@ -7,8 +7,14 @@ export const profile = {
  portrait: owner.portrait, intro: owner.intro, statement: owner.statement,
  background: owner.background, note: owner.note, footer: owner.footer,
 };
-export const projects = owner.projects.map(project => ({title: project.title, image: project.imageView, href: project.href, alt: "واجهة مشروع " + project.title}));
-export const featuredProjects = [0, 4, 5, 6, 7, 8].map(index => projects[index]);
+export const projects = owner.projects.map(project => ({
+  title: project.title,
+  image: project.imageView,
+  href: project.href ?? project.imageView,
+  previewOnly: !project.href,
+  featured: project.featured === true,
+}));
+export const featuredProjects = projects.filter(project => project.featured);
 export const skillGroups = [
  {title: "تطوير الواجهات", skills: ["React", "Next.js", "TypeScript", "JavaScript", "HTML5", "CSS3"], tools: [{name:"React",href:"https://react.dev",mark:"R"},{name:"Next.js",href:"https://nextjs.org",mark:"N"}]},
  {title: "الواجهات والأنظمة", skills: ["Tailwind CSS", "Sass", "Responsive UI", "RTL", "Component Libraries"], tools: [{name:"Tailwind CSS",href:"https://tailwindcss.com",mark:"T"},{name:"TypeScript",href:"https://www.typescriptlang.org",mark:"TS"}]},

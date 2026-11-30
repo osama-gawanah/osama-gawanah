@@ -1,22 +1,33 @@
+import { messages } from "../../i18n/messages";
+import type { Locale } from "../../i18n/routing";
 import { featuredProjects, profile } from "../../data/portfolio";
 import motion from "../../data/work-motion.json";
 
-const content = {
-  projects: featuredProjects.map(project => ({ title: project.title, image: { src: project.image, alt: project.alt }, link: project.href })),
-  quote: "أبني واجهات تجعل المنتجات أسهل استخدامًا: من منصات التجارة الإلكترونية إلى الأنظمة الطبية وحلول الذكاء الاصطناعي. أهتم بأن تعمل التفاصيل معًا، من أول تفاعل إلى آخر شاشة.",
-  quoteName: profile.englishName,
-  quoteRole: "Frontend Developer · React & Next.js",
-  quoteLabel: "طريقتي في العمل",
-  portrait: { src: profile.portrait, alt: profile.name },
-  quotePhoto: { src: profile.portrait, alt: profile.name },
-};
+export function getWorkConfig(locale: Locale) {
+  const copy = messages[locale];
+  const content = {
+    projects: featuredProjects.map(project => ({
+      title: project.previewOnly ? `${project.title} · ${copy.projectPreview}` : project.title,
+      image: { src: project.image, alt: copy.projectAlt + " " + project.title },
+      link: project.href,
+    })),
+    quote: copy.quote,
+    quoteName: profile.englishName,
+    quoteRole: "Frontend Developer · React & Next.js",
+    quoteLabel: copy.quoteLabel,
+    portrait: { src: profile.portrait, alt: copy.name },
+    quotePhoto: { src: profile.portrait, alt: copy.name },
+  };
 
-// Content, responsive motion settings, and images are all local.
-export const workConfig = {
-  props: {
-    desktop: { ...motion.desktop, ...content },
-    tablet: { ...motion.tablet, ...content },
-    phone: { ...motion.phone, ...content },
-  },
-  sources: {},
-};
+  // Content, responsive settings, and images are all local.
+  return {
+    props: {
+      desktop: { ...motion.desktop, ...content },
+      tablet: { ...motion.tablet, ...content },
+      phone: { ...motion.phone, ...content },
+    },
+    sources: {},
+  };
+}
+
+export const workConfig = getWorkConfig("ar");

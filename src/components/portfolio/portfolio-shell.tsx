@@ -1,6 +1,6 @@
 "use client";
 
-
+import { usePortfolioLocale } from "@/i18n/portfolio-locale";
 // The original scene initializes once per document; page links keep native navigation.
 import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
@@ -9,7 +9,7 @@ import { PortfolioNavigation } from "./portfolio-navigation";
 import { SiteFooter } from "./site-footer";
 import { SmoothScroll, type ScrollPage } from "./smooth-scroll";
 
-function Dialog({ open, onClose, className, label, children }: { open: boolean; onClose: () => void; className: string; label: string; children: React.ReactNode }) {
+function Dialog({ open, onClose, className, label, dir, children }: { open: boolean; onClose: () => void; className: string; label: string; dir: "ltr" | "rtl"; children: React.ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const dialog = ref.current;
@@ -21,24 +21,26 @@ function Dialog({ open, onClose, className, label, children }: { open: boolean; 
     if (!open && dialog.open) dialog.close();
     return () => { if (dialog.open) dialog.close(); if (open) { document.body.style.overflow = previousOverflow; document.documentElement.style.overflow = previousRootOverflow; } };
   }, [open]);
-  return <dialog ref={ref} className={className} aria-label={label} data-lenis-prevent="" onCancel={onClose} onClose={onClose} onClick={e => { if (e.target === ref.current) { const r = ref.current.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) onClose(); } }}>{children}</dialog>;
+  return <dialog dir={dir} ref={ref} className={className} aria-label={label} data-lenis-prevent="" onCancel={onClose} onClose={onClose} onClick={e => { if (e.target === ref.current) { const r = ref.current.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) onClose(); } }}>{children}</dialog>;
 }
 
-const menuGroups = [
-  { id: "pages", name: "الصفحات", rows: [{ name: "الرئيسية", value: "/", href: "/" }, { name: "نبذة", value: "/#about", href: "/#about" }, { name: "السيرة الذاتية", value: "/cv", href: "/cv" }] },
-  { id: "contact", name: "التواصل", rows: [{ name: "البريد", value: profile.email, href: `mailto:${profile.email}` }] },
-  { id: "social", name: "الحسابات", rows: [{ name: "واتساب", value: "WhatsApp", href: profile.whatsapp }, { name: "لينكدإن", value: "osama-jawana", href: profile.linkedin }] },
-  { id: "color", name: "الألوان", rows: [{ name: "الخلفية", value: "FFFCFC", dark: "141414" }, { name: "النص", value: "2E2E2E", dark: "ECE8DF" }, { name: "التمييز", value: "C9370A", dark: "C9370A" }] },
-];
+
 
 function SiteMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const { copy, href, direction } = usePortfolioLocale();
+  const menuGroups = [
+    { id: "pages", name: copy.pages, rows: [{ name: copy.home, value: "/", href: href("/") }, { name: copy.work, value: "/work", href: href("/work") }, { name: copy.about, value: "/#about", href: href("/#about") }, { name: copy.cv, value: "/cv", href: href("/cv") }] },
+    { id: "contact", name: copy.contactLabel, rows: [{ name: copy.email, value: profile.email, href: `mailto:${profile.email}` }] },
+    { id: "social", name: copy.accounts, rows: [{ name: copy.whatsapp, value: "WhatsApp", href: profile.whatsapp }, { name: copy.linkedin, value: "osama-jawana", href: profile.linkedin }] },
+    { id: "color", name: copy.colors, rows: [{ name: copy.backgroundColor, value: "FFFCFC", dark: "141414" }, { name: copy.textColor, value: "2E2E2E", dark: "ECE8DF" }, { name: copy.accentColor, value: "C9370A", dark: "C9370A" }] },
+  ];
   const { resolvedTheme, setTheme } = useTheme();
   const [filter, setFilter] = useState<string[]>([]);
   const [sidebar, setSidebar] = useState(true);
   function toggleFilter(id: string) { setFilter(previous => previous.includes(id) ? previous.filter(x => x !== id) : [...previous, id]); }
-  return <Dialog open={open} onClose={onClose} className={`site-menu ${sidebar ? "" : "site-menu--collapsed"}`} label="القائمة">
-    <aside className="menu-sidebar"><h2>القائمة</h2><button role="checkbox" aria-checked={!filter.length} onClick={() => setFilter([])} className={!filter.length ? "selected" : ""}>الكل <small>{menuGroups.reduce((total, group) => total + group.rows.length, 0)}</small></button>{menuGroups.map(g => <button key={g.id} role="checkbox" aria-checked={filter.includes(g.id)} className={filter.includes(g.id) ? "selected" : ""} onClick={() => toggleFilter(g.id)}>{g.name}</button>)}</aside>
-    <div className="menu-content"><div className="menu-toolbar"><button aria-label="إظهار المجموعات" aria-expanded={sidebar} onClick={() => setSidebar(x => !x)}>◫</button><button className="icon-button" aria-label="إغلاق القائمة" onClick={onClose}>×</button></div><div className="menu-scroll"><div className="menu-table-head"><span>الاسم</span><button onClick={() => setTheme("light")} role="radio" aria-checked={resolvedTheme === "light"}><i className={resolvedTheme === "light" ? "on" : ""} />فاتح</button><button onClick={() => setTheme("dark")} role="radio" aria-checked={resolvedTheme === "dark"}><i className={resolvedTheme === "dark" ? "on" : ""} />داكن</button></div>
+  return <Dialog open={open} onClose={onClose} className={`site-menu ${sidebar ? "" : "site-menu--collapsed"}`} dir={direction} label={copy.menu}>
+    <aside className="menu-sidebar"><h2>{copy.menu}</h2><button role="checkbox" aria-checked={!filter.length} onClick={() => setFilter([])} className={!filter.length ? "selected" : ""}>{copy.all} <small>{menuGroups.reduce((total, group) => total + group.rows.length, 0)}</small></button>{menuGroups.map(g => <button key={g.id} role="checkbox" aria-checked={filter.includes(g.id)} className={filter.includes(g.id) ? "selected" : ""} onClick={() => toggleFilter(g.id)}>{g.name}</button>)}</aside>
+    <div className="menu-content"><div className="menu-toolbar"><button aria-label={copy.groups} aria-expanded={sidebar} onClick={() => setSidebar(x => !x)}>◫</button><button className="icon-button" aria-label={copy.closeMenu} onClick={onClose}>×</button></div><div className="menu-scroll"><div className="menu-table-head"><span>{copy.nameColumn}</span><button onClick={() => setTheme("light")} role="radio" aria-checked={resolvedTheme === "light"}><i className={resolvedTheme === "light" ? "on" : ""} />{copy.light}</button><button onClick={() => setTheme("dark")} role="radio" aria-checked={resolvedTheme === "dark"}><i className={resolvedTheme === "dark" ? "on" : ""} />{copy.dark}</button></div>
     {menuGroups.filter(g => !filter.length || filter.includes(g.id)).map(group => <section className="menu-group" key={group.id}><h3>{group.name}</h3>{group.rows.map(row => {
       const cells = <><span className="menu-row-name"><span aria-hidden="true">{group.id === "color" ? "◉" : "T"}</span>{row.name}</span><span><code>{row.value}</code></span><span><code>{"dark" in row ? row.dark : row.value}</code></span></>;
       if ("href" in row) return <a key={row.name} className="menu-row" href={row.href!} target={row.href?.startsWith("https:") ? "_blank" : undefined} rel={row.href?.startsWith("https:") ? "noopener noreferrer" : undefined} onClick={onClose}>{cells}</a>;
@@ -64,6 +66,7 @@ function Cursor() {
 
 
 export function PortfolioShell({ children, scrollPage }: { children: React.ReactNode; scrollPage?: ScrollPage }) {
+  const { copy } = usePortfolioLocale();
   const [menu, setMenu] = useState(false);
-  return <div className="portfolio-frame"><a className="skip-link" href="#main-content">تخطَّ إلى المحتوى</a><PortfolioNavigation menuOpen={menu} onMenuOpen={() => setMenu(true)} />{children}<SiteFooter /><SiteMenu open={menu} onClose={() => setMenu(false)} /><div className="edge-blur" aria-hidden="true"><i /><i /><i /></div><Cursor />{scrollPage ? <SmoothScroll page={scrollPage} /> : null}</div>;
+  return <div className="portfolio-frame"><a className="skip-link" href="#main-content">{copy.skip}</a><PortfolioNavigation menuOpen={menu} onMenuOpen={() => setMenu(true)} />{children}<SiteFooter /><SiteMenu open={menu} onClose={() => setMenu(false)} /><div className="edge-blur" aria-hidden="true"><i /><i /><i /></div><Cursor />{scrollPage ? <SmoothScroll page={scrollPage} /> : null}</div>;
 }

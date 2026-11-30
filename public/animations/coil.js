@@ -1,3 +1,4 @@
+import { enableMobileWorkReel } from "./work-reel-fallback.js";
 const __vite__mapDeps = (i, m = __vite__mapDeps, d = (m.f || (m.f = ["animations/work-scene.js", "animations/runtime.js"]))) => i.map(i => d[i]);
 import { t as e } from "./gpu.js";
 import { t } from "./preload.js";
@@ -21,7 +22,52 @@ var u = class extends HTMLElement {
     started = !1;
     stop = null;
     connectedCallback() { let n = this.querySelector(`:scope > section.cg`), i = this.querySelector(`:scope > script[data-coil-data]`); if (this.started || !n || !i || (this.started = !0, c(n), r.matches))
-        return; e(), scrollY > 0 && s(); let u = () => { let e = n.getBoundingClientRect(); return e.bottom >= -1 * innerHeight && e.top <= 2 * innerHeight; }, d = () => { a && !r.matches && u() && (this.stop?.(), e().then(e => { this.isConnected && (e ? t(async () => { let { start: e } = await import(`./work-scene.js`).then(e => e.n); return { start: e }; }, __vite__mapDeps([0, 1])).then(({ start: e }) => e(this, JSON.parse(i.textContent || `null`)), () => n.setAttribute(`data-static`, ``)) : (n.setAttribute(`data-static`, ``), l(n))); })); }, f = new IntersectionObserver(d, { rootMargin: `100% 0px` }); f.observe(n), r.addEventListener(`change`, d), o.add(d), this.stop = () => { f.disconnect(), r.removeEventListener(`change`, d), o.delete(d), this.stop = null; }; }
+        return;
+        const phone = matchMedia("(max-width: 809.98px)");
+        let gpu = phone.matches ? null : e().catch(() => false);
+        const fallback = () => {
+            n.setAttribute("data-static", "");
+            if (!phone.matches) l(n);
+        };
+        const inRange = () => {
+            const rect = n.getBoundingClientRect();
+            return rect.bottom >= -innerHeight && rect.top <= 2 * innerHeight;
+        };
+        let loading = false;
+        const start = async () => {
+            if (loading || !a || r.matches || !inRange()) return;
+            loading = true;
+            this.stop?.();
+            this.stop = enableMobileWorkReel(n, phone, r);
+            try {
+                // The real context can work on phones that the desktop-oriented probe rejects.
+                if (!phone.matches && !(await (gpu ??= e().catch(() => false)))) {
+                    if (this.isConnected) fallback();
+                    return;
+                }
+                if (!this.isConnected || r.matches) return;
+                const { start } = await t(async () => {
+                    const { n: engine } = await import("./work-scene.js");
+                    return engine;
+                }, __vite__mapDeps([0, 1]));
+                if (this.isConnected && !r.matches) await start(this, JSON.parse(i.textContent || "null"));
+            } catch {
+                if (this.isConnected) fallback();
+            }
+        };
+        if (scrollY > 0) s();
+        const observer = new IntersectionObserver(start, { rootMargin: "100% 0px" });
+        observer.observe(n);
+        r.addEventListener("change", start);
+        o.add(start);
+        this.stop = () => {
+            observer.disconnect();
+            r.removeEventListener("change", start);
+            o.delete(start);
+            this.stop = null;
+        };
+        start();
+    }
     disconnectedCallback() { this.stop?.(); }
 };
 customElements.get(`coil-gallery`) || customElements.define(`coil-gallery`, u);

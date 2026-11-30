@@ -1,15 +1,16 @@
+import { localizedPath, type Locale } from "@/i18n/routing";
 import BlurFade from "@/components/magicui/blur-fade";
 import { getBlogPosts } from "@/data/blog";
 import Link from "next/link";
 
-export const metadata = {
+export const blogMetadata = {
   title: "Blog",
   description: "My thoughts on software development, life, and more.",
 };
 
 const BLUR_FADE_DELAY = 0.04;
 
-export default async function BlogPage() {
+export async function BlogPage({ locale }: { locale: Locale }) {
   const posts = await getBlogPosts();
 
   return (
@@ -30,7 +31,7 @@ export default async function BlogPage() {
           <BlurFade delay={BLUR_FADE_DELAY * 2 + id * 0.05} key={post.slug}>
             <Link
               className="flex flex-col space-y-1 mb-4"
-              href={`/blog/${post.slug}`}
+              href={localizedPath(`/blog/${post.slug}`, locale)}
             >
               <div className="w-full flex flex-col">
                 <p className="tracking-tight">{post.metadata.title}</p>

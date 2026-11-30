@@ -105,6 +105,7 @@
     {
       "title": "Mlsoon AI Commerce",
       "href": "https://mlsoon.sa",
+      "featured": true,
       "dates": "February 2026 - Present",
       "active": true,
       "description": "Mlsoon is an AI-powered e-commerce SaaS platform that gives every merchant a complete digital team to sell, market, and create professional content in nine languages — all from a phone. I am fully responsible for the entire frontend across all three of the platform's systems, owning each end-to-end and building it from scratch: a Super Admin panel for managing tenants, subscriptions, plans, and platform-wide operations; a Vendor dashboard for running stores, products, orders, customers, and marketing; and a Customer-facing shop for browsing and checkout — plus the shared frontend architecture, design system, and component library behind all three. Integrated AI agents that sell, negotiate, design product images, run marketing campaigns, follow up with customers, and monitor performance around the clock. Built multi-channel selling across a web store, WhatsApp, and social media, with automatic content translation, scheduled social posting, conversation tracking, sales analytics, SEO and Google Maps management, coupons, and shipping. Integrated local payments through Paymob (mada, Visa, Mastercard, Apple Pay). Began development in February 2026 and continue to actively build and expand the platform.",
@@ -123,6 +124,54 @@
       "image": "/works/mlsoon.png",
       "video": "",
       "imageView": "/view-mlsoon.png"
+    },
+    {
+      "title": "Noon Alif Yaa",
+      "href": "https://www.ay.sa/ar",
+      "featured": true,
+      "dates": "July 2025 - December 2025",
+      "active": true,
+      "description": "A leading digital transformation partner specializing in comprehensive digital and marketing services. Services include web & mobile development, AI-powered solutions, cloud infrastructure, digital marketing, and brand identity. Founded in 2007 (originally named 'EDesign'), the company has grown to serve clients across more than 20 countries. They emphasize innovation, quality, transparency, and sustainability, while anchoring their brand identity in Arab cultural values. Actively supports Saudi Arabia's Vision 2030 by helping organizations digitally transform and scale.",
+      "technologies": [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "TailwindCSS",
+        "REST API",
+        "Zustand"
+      ],
+      "links": [],
+      "image": "/works/Noon.svg",
+      "video": "",
+      "imageView": "/noon-view.png"
+    },
+    {
+      "title": "Abaya Atelier",
+      "href": "https://abaya-nine.vercel.app/",
+      "featured": true,
+      "description": "An interactive editorial showcase for a Gulf abaya atelier in Riyadh.",
+      "imageView": "/works/abaya-preview.webp"
+    },
+    {
+      "title": "ڤيمتو العربية",
+      "href": "https://vimtoarabia.vercel.app/",
+      "featured": true,
+      "description": "تصوّر مستقل يروي حكاية ڤيمتو المركّز ويعرض المنتجات وطرق تقديمها.",
+      "imageView": "/works/vimto-preview.webp"
+    },
+    {
+      "title": "من شبّاك القدس",
+      "href": "https://palestine-scroll.vercel.app/",
+      "featured": true,
+      "description": "رحلة تفاعلية بالتمرير عبر ست محطات فلسطينية.",
+      "imageView": "/works/palestine-preview.webp"
+    },
+    {
+      "title": "Zaydak",
+      "href": "https://zaydak.com/",
+      "featured": true,
+      "description": "A marketplace for discovering and shopping from independent storefronts.",
+      "imageView": "/works/zaydak-preview.webp"
     },
     {
       "title": "Saud bin Abdulmajeed",
@@ -146,7 +195,7 @@
     },
     {
       "title": "OND — Oud & Darbuka",
-      "href": "https://web.oudanddarbuka.com/",
+      "href": "https://oudanddarbuka.com/",
       "dates": "June 2026",
       "active": true,
       "description": "OND is the largest live Arabic rhythm app, with 400+ studio-quality rhythms, 500,000+ musicians, and the #1 spot among paid music apps on the App Store. I built the web side of the product: a marketing landing page and the full web-app dashboard that mirrors the iOS and Android experience. The landing page covers the feature showcase, subscription tiers, store links, and testimonials. The dashboard delivers the rhythm library with search and filtering, a detailed song library, playback with speed and pitch control that keeps the rhythm intact, AI-powered stem separation to isolate drums or vocals from any track, audio extraction from video, progress tracking, and full account, authentication, and subscription management. Built RTL-first with Arabic and English support, responsive across devices.",
@@ -190,6 +239,7 @@
     {
       "title": "QSE Cloud Platform",
       "href": "https://cloud.qse.group/auth/login",
+      "featured": true,
       "dates": "May 2025 - December 2025",
       "active": true,
       "description": "One of the most powerful projects I worked on this year. Built using a Monorepo structure, this comprehensive file management and storage system is inspired by Google Drive's File System architecture, with a strong focus on data security through Encryption & Decryption mechanisms. The platform features an advanced file management system with end-to-end encryption and decryption to ensure the highest levels of data security. Built comprehensive dashboards supporting both Tenant Admin and Super Admin roles with granular permission management. Implemented a quota system for each user to control storage limits and usage. Integrated a payment gateway using Stripe for managing subscriptions, billing, and storage limits. Developed modern, responsive interfaces for uploading, storing, organizing, and sharing files securely with real-time progress tracking and live storage usage updates.",
@@ -210,7 +260,8 @@
     },
     {
       "title": "AirClinc AI",
-      "href": "https://app.airclinic.ai/login",
+      "href": "https://www.airclinic.ai/",
+      "featured": true,
       "dates": "May 2025 - December 2025",
       "active": true,
       "description": "Built using Laravel, worked on a dental-practice management platform powered by AI, designed to automate patient interactions and streamline operations. Developed admin/dashboard interfaces for managing appointments, patient inquiries, and practice analytics. Integrated AI receptionist capabilities that handle 24/7 phone calls, route calls intelligently, schedule appointments, and answer common patient questions. Linked the front end with real-time scheduling system that syncs with major Practice Management Systems (PMS) such as Dentrix, Open Dental, Eaglesoft, and more. Built UI components showing real-time analytics and reporting on practice performance, patient call volume, and appointment metrics. Ensured the platform meets high security and compliance standards (HIPAA), for safe handling of patient data.",
@@ -229,7 +280,8 @@
     },
     {
       "title": "Smart AI Platform",
-      "href": "https://www.get-smart.co/",
+      "href": null,
+      "featured": true,
       "dates": "August 2025 - January 2026",
       "active": true,
       "description": "A platform providing AI-powered data analysis services. Connected to databases to enable the AI to generate reports, statistics, and charts. Developed interactive and clear interfaces to present analytical results to users. Used Next.js to build a fast, modern, and high-performance frontend.",
@@ -247,7 +299,8 @@
     },
     {
       "title": "Jissr Platform",
-      "href": "https://dev.jissr.co/",
+      "href": null,
+      "featured": true,
       "dates": "December 2024 - August 2025",
       "active": false,
       "description": "A platform connecting contractors, suppliers, and real estate developers to achieve effective and fast partnerships. Developed the frontend entirely using Next.js. Integrated the platform with GraphQL Backend in collaboration with a backend engineer. Designed an intuitive and user-friendly interface tailored for the construction and real estate sector.",
@@ -266,6 +319,7 @@
     {
       "title": "Historic Jeddah",
       "href": "https://visitalbalad.com/",
+      "featured": true,
       "dates": "July 2024 - September 2024",
       "active": false,
       "description": "Built using Angular, contributed to the development of the Visit Al-Balad website, which promotes the historic district of Jeddah (Al Balad). Led work on several UI components and pages. Implemented interactive maps and content modules to highlight heritage sites, markets, historic houses, and cultural points of interest. Ensured responsive design and performance optimization to deliver a smooth user experience across devices.",
@@ -282,25 +336,6 @@
       "image": "/works/jeddah.svg",
       "video": "",
       "imageView": "/jeddah-view.png"
-    },
-    {
-      "title": "Noon Alif Yaa",
-      "href": "https://www.ay.sa",
-      "dates": "July 2025 - December 2025",
-      "active": true,
-      "description": "A leading digital transformation partner specializing in comprehensive digital and marketing services. Services include web & mobile development, AI-powered solutions, cloud infrastructure, digital marketing, and brand identity. Founded in 2007 (originally named 'EDesign'), the company has grown to serve clients across more than 20 countries. They emphasize innovation, quality, transparency, and sustainability, while anchoring their brand identity in Arab cultural values. Actively supports Saudi Arabia's Vision 2030 by helping organizations digitally transform and scale.",
-      "technologies": [
-        "React",
-        "Next.js",
-        "TypeScript",
-        "TailwindCSS",
-        "REST API",
-        "Zustand"
-      ],
-      "links": [],
-      "image": "/works/Noon.svg",
-      "video": "",
-      "imageView": "/noon-view.png"
     },
     {
       "title": "Alesayi",
@@ -322,7 +357,7 @@
     },
     {
       "title": "Boka",
-      "href": "https://boka.co/",
+      "href": "https://www.booka.com/",
       "dates": "July 2022 - September 2022",
       "active": false,
       "description": "Co-created Boka, a marketplace connecting clients who are looking to book beauty, health, and wellness appointments with businesses and providers.",

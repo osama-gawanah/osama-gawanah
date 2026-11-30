@@ -80,15 +80,25 @@ test('work section renders projects and all motion configuration without an API 
   const html = renderToStaticMarkup(React.createElement(WorkGallery));
   const nodes = walk(parseFragment(html));
   const gallery = nodes.find(n => n.tagName === 'coil-gallery');
+  const poster = nodes.find(n => attr(n, "data-cg") === "poster");
+  const posterRows = poster.childNodes.filter(n => n.tagName === "li");
+  assert.ok(posterRows.length >= 2);
   assert.match(attr(gallery, 'class'), /\bcg-container\b/);
   assert.equal(attr(gallery, 'classname'), undefined);
   const config = JSON.parse(nodes.find(n => n.tagName === 'script').childNodes[0].value);
   assert.match(html, /^<coil-gallery/);
   assert.match(html, /Mlsoon AI Commerce/);
+  assert.match(html, /Noon Alif Yaa/);
+  const homepageLinks = posterRows.map(row => attr(row.childNodes[0], 'href'));
+  assert.ok(homepageLinks.includes('https://abaya-nine.vercel.app/'));
+  assert.ok(homepageLinks.includes('https://vimtoarabia.vercel.app/'));
+  assert.ok(homepageLinks.includes('https://palestine-scroll.vercel.app/'));
+  assert.ok(homepageLinks.includes('https://zaydak.com/'));
   assert.doesNotMatch(html, /amjed|jaras|Subhendu|work-reference|_image\?/i);
   for (const breakpoint of ['desktop', 'tablet', 'phone']) {
     const settings = config.props[breakpoint];
-    assert.equal(settings.projects.length, 6);
+    assert.equal(settings.projects.length, posterRows.length);
+    assert.deepEqual(settings.projects.map(project => project.link), homepageLinks);
     assert.equal(settings.springs.centreHz, 5.5);
     assert.equal(settings.reel.turn, .51);
     assert.equal(settings.flyTo, 'about-portrait');
@@ -98,6 +108,20 @@ test('work section renders projects and all motion configuration without an API 
     for (const project of settings.projects) assert.ok(fs.existsSync(path.join(root, 'public', project.image.src)));
   }
   assert.deepEqual(config.sources, {});
+});
+
+test('the full project grid links each card to its project or local preview', () => {
+  const { ProjectGrid } = loadTS('src/components/portfolio/work-gallery.tsx');
+  const nodes = walk(parseFragment(renderToStaticMarkup(React.createElement(ProjectGrid))));
+  const cards = nodes.filter(node => node.tagName === 'a');
+  assert.equal(cards.length, owner.projects.length);
+  cards.forEach((card, index) => {
+    const project = owner.projects[index];
+    assert.equal(attr(card, 'href'), project.href ?? project.imageView);
+    assert.equal(attr(card, 'target'), project.href ? '_blank' : undefined);
+    const image = walk(card).find(node => node.tagName === 'img');
+    assert.equal(attr(image, 'src'), project.imageView);
+  });
 });
 
 test('about section includes the owner portrait, animation stage, and complete inert CV template at render time', () => {
@@ -114,6 +138,23 @@ test('about section includes the owner portrait, animation stage, and complete i
   assert.ok(nodes.some(n => n.tagName === 'template' && attr(n, 'id') === 'about-cv'));
   assert.ok(nodes.some(n => n.tagName === 'img' && attr(n, 'src') === owner.portrait));
   assert.equal(nodes.filter(n => attr(n, 'class') === 'abx__group abx__reveal').length, 3);
+});
+
+test('retained recommendations render attributed English quotes in both locales', () => {
+  const { Recommendations } = loadTS('src/components/portfolio/recommendations.tsx');
+  const { PortfolioLocaleProvider } = loadTS('src/i18n/portfolio-locale.tsx');
+  for (const [locale, heading, direction] of [['ar', 'التوصيات', 'rtl'], ['en', 'Recommendations', 'ltr']]) {
+    const html = renderToStaticMarkup(React.createElement(PortfolioLocaleProvider, { locale }, React.createElement(Recommendations)));
+    const nodes = walk(parseFragment(html));
+    const section = nodes.find(node => attr(node, 'id') === 'testimonials');
+    assert.equal(attr(section, 'dir'), direction);
+    assert.equal(attr(section, 'data-footer-edge-source'), '');
+    assert.ok(html.includes(heading));
+    assert.match(html, /Osama Younis/);
+    assert.match(html, /Abdallah AlBarmawi/);
+    assert.deepEqual(nodes.filter(node => node.tagName === 'time').map(node => attr(node, 'datetime')), ['2024-05-01', '2025-02-04']);
+    assert.deepEqual(nodes.filter(node => node.tagName === 'blockquote').map(node => attr(node, 'lang')), ['en', 'en']);
+  }
 });
 
 test('all animation ES modules link locally, including the circular scene dependency', async () => {
@@ -140,7 +181,7 @@ test('all animation ES modules link locally, including the circular scene depend
 });
 
 test('section components and configuration have no reference service or remote rendering dependency', () => {
-  for (const file of ['src/components/portfolio/about.tsx', 'src/components/portfolio/work-gallery.tsx', 'src/lib/portfolio/work-config.ts', 'src/app/layout.tsx', 'src/app/scene.css', 'next.config.mjs']) {
+  for (const file of ['src/components/portfolio/about.tsx', 'src/components/portfolio/work-gallery.tsx', 'src/lib/portfolio/work-config.ts', 'src/app/portfolio-document.tsx', 'src/app/scene.css', 'next.config.mjs']) {
     assert.doesNotMatch(read(file), /amjedosama|work-reference|_astro|_emdash|\bfetch\s*\(|https?:\/\/[^\s"']+\.(?:css|js|png|webp|avif)/i, file);
   }
   assert.ok(!fs.existsSync(path.join(root, 'src/app/api/work-reference')) || !fs.readdirSync(path.join(root, 'src/app/api/work-reference')).includes('route.ts'));
@@ -162,7 +203,7 @@ test('the actual portfolio shell mounts the native footer stage and local owner 
   assert.ok(walk(mark).some(n => n.tagName === 'img'));
   assert.doesNotMatch(html, /amjedosama|Subhendu|أمجد|footer-float/);
   assert.ok(fs.existsSync(path.join(root, 'public/images/osama-logo.png')));
-  assert.match(read('src/app/layout.tsx'), /import "\.\/footer\.css"/);
+  assert.match(read('src/app/portfolio-document.tsx'), /import "\.\/footer\.css"/);
   assert.match(read('src/app/footer.css'), /@property --ft-bg/);
   assert.doesNotMatch(read('src/app/portfolio.css'), /footer-float/);
 });
@@ -459,9 +500,9 @@ test('the shell mounts page-specific smooth scrolling and isolates dialog scroll
     assert.ok(nodes.some(n => n.tagName === 'smooth-scroll' && attr(n, 'page') === page));
     assert.ok(nodes.filter(n => n.tagName === 'dialog').every(n => attr(n, 'data-lenis-prevent') === ''));
   }
-  assert.match(read('src/app/page.tsx'), /scrollPage="home"/);
-  assert.match(read('src/app/work/page.tsx'), /scrollPage="work"/);
-  assert.match(read('src/app/layout.tsx'), /import "\.\/smooth-scroll\.css"/);
+  assert.match(read('src/app/(ar)/page.tsx'), /scrollPage="home"/);
+  assert.match(read('src/components/portfolio/work-page.tsx'), /scrollPage="work"/);
+  assert.match(read('src/app/portfolio-document.tsx'), /import "\.\/smooth-scroll\.css"/);
   assert.match(read('src/app/smooth-scroll.css'), /lenis-autoToggle/);
 });
 
@@ -581,4 +622,75 @@ test('work retains its slower profile and whole-pixel wheel targets', async () =
   assert.equal(work.window.lenis.scrollTo, undefined);
   home.element.disconnectedCallback();
   work.element.disconnectedCallback();
+});
+
+test('mobile work fallback advances with touch scrolling and restores the static grid for reduced motion', async () => {
+  const target = () => {
+    const handlers = new Map(), attrs = new Set(), properties = new Map();
+    return {
+      handlers, matches: false, attrs, style: { setProperty: (key, value) => properties.set(key, value), removeProperty: key => properties.delete(key) },
+      addEventListener: (name, fn) => handlers.set(name, fn),
+      removeEventListener: name => handlers.delete(name),
+      setAttribute: name => attrs.add(name), removeAttribute: name => attrs.delete(name), hasAttribute: name => attrs.has(name),
+      toggleAttribute: (name, on) => on ? attrs.add(name) : attrs.delete(name),
+    };
+  };
+  const phone = target(), reduced = target(), win = Object.assign(target(), { innerHeight: 800 });
+  phone.matches = true;
+  const cards = Array.from({ length: 3 }, () => ({ ...target(), querySelector: () => null }));
+  const section = target();
+  let frame, observe, top = 0;
+  section.querySelector = () => ({ clientHeight: 800 });
+  section.querySelectorAll = selector => selector.endsWith('> li') ? cards : [];
+  section.getBoundingClientRect = () => ({ top, bottom: top + 2400, height: 2400 });
+  const module = new vm.SourceTextModule(read('public/animations/work-reel-fallback.js'), { context: vm.createContext({
+    window: win, requestAnimationFrame: fn => { frame = fn; return 1; }, cancelAnimationFrame() {},
+    MutationObserver: class { constructor(fn) { observe = fn; } observe() {} disconnect() {} },
+  }) });
+  await module.link(() => {});
+  await module.evaluate();
+  const dispose = module.namespace.enableMobileWorkReel(section, phone, reduced);
+  assert.equal(section.hasAttribute('data-mobile-reel'), false, 'Existing WebGL scene stays in control');
+  section.setAttribute('data-static');
+  observe();
+  assert.equal(section.hasAttribute('data-mobile-reel'), true);
+  assert.equal(cards[0].hasAttribute('data-reel-current'), true);
+  top = -1600;
+  win.handlers.get('scroll')();
+  frame();
+  assert.equal(cards[2].hasAttribute('data-reel-current'), true);
+  top = -800;
+  win.handlers.get('scroll')();
+  frame();
+  assert.equal(cards[1].hasAttribute('data-reel-current'), true);
+  reduced.matches = true;
+  reduced.handlers.get('change')();
+  assert.equal(section.hasAttribute('data-mobile-reel'), false);
+  assert.ok(cards.every(card => !card.hasAttribute('data-reel-current')));
+  dispose();
+});
+
+test('English portfolio links, direction and gallery copy stay in the chosen locale', () => {
+  const { PortfolioLocaleProvider } = loadTS('src/i18n/portfolio-locale.tsx');
+  const { PortfolioShell } = loadTS('src/components/portfolio/portfolio-shell.tsx');
+  const { WorkGallery } = loadTS('src/components/portfolio/work-gallery.tsx');
+  const { About } = loadTS('src/components/portfolio/about.tsx');
+  const html = renderToStaticMarkup(React.createElement(PortfolioLocaleProvider, { locale: 'en', pathname: '/en/work' },
+    React.createElement(PortfolioShell, null, React.createElement(WorkGallery), React.createElement(About))));
+  const nodes = walk(parseFragment(html));
+  assert.ok(nodes.some(n => n.tagName === 'footer' && attr(n, 'dir') === 'ltr'));
+  assert.ok(nodes.some(n => attr(n, 'id') === 'about' && attr(n, 'dir') === 'ltr'));
+  assert.ok(nodes.some(n => n.tagName === 'a' && attr(n, 'href') === '/work' && attr(n, 'hreflang') === 'ar'));
+  assert.ok(nodes.some(n => n.tagName === 'a' && attr(n, 'href') === '/en/cv'));
+  assert.match(html, /Selected work/);
+  assert.match(html, /How I work/);
+  assert.match(html, /About Osama/);
+});
+
+test('locale links preserve the destination when changing language', () => {
+  const { localizedPath } = loadTS('src/i18n/routing.ts');
+  assert.equal(localizedPath('/en/work?sort=name#gallery', 'ar'), '/work?sort=name#gallery');
+  assert.equal(localizedPath('/work?sort=name#gallery', 'en'), '/en/work?sort=name#gallery');
+  assert.equal(localizedPath('/en', 'ar'), '/');
+  assert.equal(localizedPath('/', 'en'), '/en');
 });

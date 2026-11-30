@@ -250,7 +250,7 @@ export const DATA = {
     },
     {
       title: "AirClinc AI",
-      href: "https://app.airclinic.ai/login",
+      href: "https://www.airclinic.ai/",
       dates: "May 2025 - December 2025",
       active: true,
       description:
@@ -270,7 +270,7 @@ export const DATA = {
     },
     {
       title: "Smart AI Platform",
-      href: "https://www.get-smart.co/",
+      href: "/smart-view.png",
       dates: "August 2025 - January 2026",
       active: true,
       description:
@@ -289,7 +289,7 @@ export const DATA = {
     },
     {
       title: "Jissr Platform",
-      href: "https://dev.jissr.co/",
+      href: "/jissr-view.png",
       dates: "December 2024 - August 2025",
       active: false,
       description:
@@ -321,7 +321,7 @@ export const DATA = {
     },
     {
       title: "Noon Alif Yaa",
-      href: "https://www.ay.sa",
+      href: "https://www.ay.sa/ar",
       dates: "July 2025 - December 2025",
       active: true,
       description:
@@ -347,7 +347,7 @@ export const DATA = {
     },
     {
       title: "Boka",
-      href: "https://boka.co/",
+      href: "https://www.booka.com/",
       dates: "July 2022 - September 2022",
       active: false,
       description:
