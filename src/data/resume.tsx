@@ -1,3 +1,4 @@
+import owner from "./owner.json";
 import { Icons } from "@/components/icons";
 import { HomeIcon, NotebookIcon } from "lucide-react";
 
@@ -5,12 +6,10 @@ export const DATA = {
   name: "Osama Gawanah",
   initials: "OG",
   url: "https://osamagawanah.com",
-  location: "Gaza, Palestine",
-  locationLink: "https://www.google.com/maps/place/gaza",
-  description:
-    "I am a skilled Frontend Developer with 4+ years of experience in web development. My expertise lies in crafting user-friendly and visually appealing interfaces using HTML, CSS, JavaScript, React, Next.js, and more.",
-  summary:
-    "I am a skilled Frontend Developer with 4+ years of experience in web development. My expertise lies in crafting user-friendly and visually appealing interfaces using HTML, CSS, JavaScript, React, Next.js, and more. With a keen eye for design and a strong understanding of user experience principles, I am proficient in translating UI/UX designs into responsive and interactive web applications. I am passionate about staying updated with the latest trends and technologies in frontend development to deliver cutting-edge solutions.",
+  location: owner.location,
+  locationLink: owner.locationLink,
+  description: owner.description,
+  summary: owner.summary,
   avatarUrl: "/images/osama-portrait.png",
   skills: [
     "React",
@@ -34,7 +33,7 @@ export const DATA = {
     { href: "/blog", icon: NotebookIcon, label: "Blog" },
   ],
   contact: {
-    email: "osama.gawanah@gmail.com",
+    email: "osama.jawanh@gmail.com",
     tel: "+972567008908",
     social: {
       WhatsApp: {
@@ -69,7 +68,7 @@ export const DATA = {
       // },
       email: {
         name: "Send Email",
-        url: "mailto:osama.gawanah@gmail.com",
+        url: "mailto:osama.jawanh@gmail.com",
         icon: Icons.email,
         navbar: false,
       },

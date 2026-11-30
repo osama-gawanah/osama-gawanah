@@ -17,7 +17,6 @@ const baseMetadata: Metadata = {
     icon: [{ url: "/favicon.ico", type: "image/x-icon" }, { url: "/images/osama-icon.png", type: "image/png", sizes: "192x192" }],
     apple: [{ url: "/images/apple-touch-icon.png", type: "image/png", sizes: "180x180" }],
   },
-  openGraph: { title: "Osama Gawanah | Frontend Developer", images: ["/images/osama-portrait.png"] },
 };
 export function portfolioMetadata(locale: Locale, pathname?: string): Metadata {
   const copy = messages[locale];
@@ -25,6 +24,7 @@ export function portfolioMetadata(locale: Locale, pathname?: string): Metadata {
     ...baseMetadata,
     title: { default: copy.name + " — " + copy.title, template: "%s · " + copy.name },
     description: copy.description,
+    openGraph: { title: copy.name + " | " + copy.title, description: copy.description, images: ["/images/osama-portrait.png"] },
     alternates: pathname ? {
       canonical: localizedPath(pathname, locale),
       languages: { ar: localizedPath(pathname, "ar"), en: localizedPath(pathname, "en") },

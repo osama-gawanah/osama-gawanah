@@ -21,4 +21,8 @@ dialog::backdrop{background:#0005;backdrop-filter:blur(5px)}dialog[open]{animati
 
 /* Local portfolio scene typography and owner assets. */
 .abx__portrait img {object-fit:cover;object-position:center 32%}
-.owner-tool-mark {display:inline-grid;place-items:center;width:28px;height:28px;border-radius:7px;background:var(--ink);color:var(--paper);font:700 11px/1 sans-serif;flex:none}
+.abx__skills li {display:inline-flex;align-items:center;gap:7px}
+.abx__tech-logo {display:inline-grid;place-items:center;inline-size:22px;block-size:22px;border-radius:5px;background:#fffaf5;flex:none}
+.abx__tool .abx__tech-logo {inline-size:28px;block-size:28px;border-radius:7px}
+.abx__tech-logo img,.abx__tool .abx__tech-logo img {inline-size:16px;block-size:16px;object-fit:contain;background:transparent;border-radius:0;box-shadow:none}
+.abx__tool .abx__tech-logo img {inline-size:18px;block-size:18px}

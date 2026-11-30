@@ -141,7 +141,12 @@ test('about section includes the owner portrait, animation stage, and complete i
   assert.ok(nodes.some(n => attr(n, 'id') === 'about-stage'));
   assert.ok(nodes.some(n => n.tagName === 'template' && attr(n, 'id') === 'about-cv'));
   assert.ok(nodes.some(n => n.tagName === 'img' && attr(n, 'src') === owner.portrait));
-  assert.equal(nodes.filter(n => attr(n, 'class') === 'abx__group abx__reveal').length, 3);
+  assert.equal(nodes.filter(n => attr(n, 'class') === 'abx__group abx__reveal').length, 5);
+  assert.match(html, /Full-Stack Web Developer/);
+  const backend = nodes.find(n => attr(n, 'id') === 'about-group-4');
+  const development = nodes.find(n => attr(n, 'id') === 'about-group-5');
+  assert.ok(walk(backend).some(n => attr(n, 'src') === '/images/technology/nestjs.svg'));
+  assert.ok(walk(development).some(n => attr(n, 'href') === 'https://openai.com/codex/'));
 });
 
 test('retained recommendations render attributed English quotes in both locales', () => {
@@ -193,6 +198,8 @@ test('section components and configuration have no reference service or remote r
   assert.ok(fs.existsSync(path.join(root, 'public', owner.portrait)));
 });
 
+const footerSymbol = '/images/osama-footer-symbol.png';
+
 test('the actual portfolio shell mounts the native footer stage and local owner mark', () => {
   const { PortfolioShell } = loadTS('src/components/portfolio/portfolio-shell.tsx');
   const html = renderToStaticMarkup(React.createElement(PortfolioShell, null, React.createElement('main', null, React.createElement('section', { className: 'abx' }))));
@@ -201,12 +208,14 @@ test('the actual portfolio shell mounts the native footer stage and local owner 
   assert.ok(footer);
   const content = walk(footer);
   assert.ok(content.some(n => n.tagName === 'footer-edge' && attr(n, 'class') === 'ft__edge'));
-  assert.ok(content.some(n => n.tagName === 'sand-mark' && attr(n, 'class') === 'ft__grains' && attr(n, 'data-src') === '/images/osama-logo.png'));
+  assert.ok(content.some(n => n.tagName === 'sand-mark' && attr(n, 'class') === 'ft__grains' && attr(n, 'data-src') === footerSymbol));
   const mark = content.find(n => attr(n, 'class') === 'ft__mark');
   assert.equal(mark.tagName, 'div');
-  assert.ok(walk(mark).some(n => n.tagName === 'img'));
+  assert.ok(walk(mark).some(n => n.tagName === 'img' && attr(n, 'src') === footerSymbol));
+  const brand = content.find(n => attr(n, 'class') === 'ft__logo');
+  assert.ok(walk(brand).some(n => n.tagName === 'img' && attr(n, 'src') === '/images/osama-logo.png'));
   assert.doesNotMatch(html, /amjedosama|Subhendu|أمجد|footer-float/);
-  assert.ok(fs.existsSync(path.join(root, 'public/images/osama-logo.png')));
+  assert.ok(fs.existsSync(path.join(root, 'public', footerSymbol)));
   assert.match(read('src/app/portfolio-document.tsx'), /import "\.\/footer\.css"/);
   assert.match(read('src/app/footer.css'), /@property --ft-bg/);
   assert.doesNotMatch(read('src/app/portfolio.css'), /footer-float/);
@@ -230,7 +239,11 @@ async function nativeFooterEnvironment(gpuAvailable = false) {
   const fills = [], backgrounds = [];
   const context2d = { drawImage() {}, setTransform() {}, clearRect() {}, fillText() {}, fill: path => fills.push(path.rects),
     fillRect(x, y, width, height) { backgrounds.push({ x, y, width, height, color: this.fillStyle }); },
-    getImageData: (_x, _y, width, height) => { const data = new Uint8ClampedArray(width * height * 4); for (let i = 0; i < data.length; i += 4) { data[i] = 255; data[i + 3] = 255; } return { data }; },
+    getImageData: (_x, _y, width, height) => {
+      const data = new Uint8ClampedArray(width * height * 4);
+      for (let i = 0; i < data.length / 2; i += 4) data.set([249, 243, 232, 255], i);
+      return { data };
+    },
   };
   const canvas = () => ({ width: 0, height: 0, getContext: kind => kind === 'webgl2' ? gl : context2d, addEventListener() {}, removeEventListener() {} });
   class Element {
@@ -289,7 +302,7 @@ test('footer entry threshold starts its original fall clock and reverses its dar
   const env = await nativeFooterEnvironment();
   const Sand = env.definitions.get('sand-mark');
   const sand = new Sand();
-  sand.dataset.src = '/images/osama-logo.png';
+  sand.dataset.src = footerSymbol;
   sand.connectedCallback();
   assert.equal(sand.config.fall, 2.4);
   assert.equal(sand.config.gravity, 1700);
@@ -338,7 +351,7 @@ test('GPU failure leaves the static owner mark visible', async () => {
   const env = await nativeFooterEnvironment();
   const Sand = env.definitions.get('sand-mark');
   const sand = new Sand();
-  sand.dataset.src = '/images/osama-logo.png';
+  sand.dataset.src = footerSymbol;
   sand.connectedCallback();
   env.observers[0].callback([{ isIntersecting: true }]);
   await Promise.resolve();
@@ -460,7 +473,7 @@ test('sand does not hide its fallback before a sized canvas can actually draw gr
   const env = await nativeFooterEnvironment(true);
   const Sand = env.definitions.get('sand-mark');
   const sand = new Sand();
-  sand.dataset.src = '/images/osama-logo.png';
+  sand.dataset.src = footerSymbol;
   sand.config.density = .001;
   sand.clientHeight = 0;
   sand.rect = { top: 0, bottom: 600, left: 0, width: 1200, height: 600 };
@@ -473,6 +486,7 @@ test('sand does not hide its fallback before a sized canvas can actually draw gr
   sand.clientHeight = 600;
   env.resizes[0].callback();
   assert.equal(sand.dataset.sandState, 'drawing');
+  assert.equal(sand.dataset.grains, String(Math.round(176 * 176 * .5 * sand.config.density)));
   assert.equal(env.footer.hasAttribute('data-live'), true);
   assert.ok(env.draws.some(count => count > 0));
   assert.equal(sand.canvas.width, 1200);

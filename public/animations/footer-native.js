@@ -195,8 +195,9 @@ catch {
     return null;
 } let n = m, r = Math.max(1, Math.round(n * t.naturalHeight / Math.max(1, t.naturalWidth))), i = document.createElement(`canvas`); i.width = n, i.height = r; let a = i.getContext(`2d`, { willReadFrequently: !0 }); if (!a)
     return null; a.drawImage(t, 0, 0, n, r); let o = a.getImageData(0, 0, n, r).data, s = new Float64Array(n * r), c = 0; for (let e = 0; e < s.length; e++) {
-    let t = o[e * 4] ?? 0, n = o[e * 4 + 1] ?? 0, r = o[e * 4 + 3] ?? 0;
-    c += +(r > 128 && t > 70 && t > n * 1.6), s[e] = c;
+    const alpha = o[e * 4 + 3];
+    c += Number(alpha > 128);
+    s[e] = c;
 } return c > 0 ? { width: n, height: r, pixels: o, inked: s, total: c } : null; }
 var O = class extends HTMLElement {
     config = { ...o };

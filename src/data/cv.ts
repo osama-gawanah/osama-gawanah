@@ -1,8 +1,8 @@
 import owner from "./owner.json";
 
 export const cv = {
-  title: "Senior Frontend Developer",
-  specialty: "Full-Stack & Creative Technologist",
+  title: owner.title,
+  specialty: "Frontend, Backend & Creative Development",
   summaryLead: "Senior Frontend Developer and Full-Stack Systems Engineer with 4+ years of experience delivering scalable SaaS platforms, multi-tenant e-commerce architectures, and cinematic 60fps web applications.",
   summaryDetail: "Highly proficient in React.js, Next.js, TypeScript, Node.js, NestJS, and PostgreSQL, with specialized expertise in creative motion engineering (Three.js, WebGL, GSAP, Web Audio API). Recognized for engineering robust software reliability, conducting in-depth analytical performance profiling, and providing actionable constructive feedback across cross-functional teams.",
   contacts: [

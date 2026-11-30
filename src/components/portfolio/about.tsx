@@ -1,11 +1,58 @@
 "use client";
 
 import Image from "next/image";
+import { AlignRight, Blocks, Braces, MonitorSmartphone, PencilRuler, Sparkles } from "lucide-react";
 import { usePortfolioLocale } from "@/i18n/portfolio-locale";
 import Script from "next/script";
 import { Fragment, useEffect, useRef, type CSSProperties } from "react";
 import { profile, skillGroups } from "@/data/portfolio";
 import { cvMarkup } from "@/lib/portfolio/cv-markup";
+
+const technologyLogos: Readonly<Record<string, string | undefined>> = {
+  React: "react",
+  "Next.js": "nextjs",
+  TypeScript: "typescript",
+  JavaScript: "javascript",
+  HTML5: "html5",
+  CSS3: "css3",
+  "Tailwind CSS": "tailwind",
+  Sass: "sass",
+  GraphQL: "graphql",
+  "React Query": "react-query",
+  Redux: "redux",
+  "Node.js": "nodejs",
+  NestJS: "nestjs",
+  PostgreSQL: "postgresql",
+  Prisma: "prisma",
+  Redis: "redis",
+  Docker: "docker",
+  "Claude Code": "claude",
+  Codex: "openai",
+  Cursor: "cursor",
+  "VS Code": "vscode",
+  Qwik: "qwik",
+  Astro: "astro",
+};
+
+const skillIcons: Readonly<Record<string, typeof Blocks | undefined>> = {
+  "Responsive UI": MonitorSmartphone,
+  RTL: AlignRight,
+  "Component Libraries": Blocks,
+  "REST API": Braces,
+  AI: Sparkles,
+  "Design Engineering": PencilRuler,
+};
+
+function SkillIcon({ name }: { name: string }) {
+  const logo = technologyLogos[name];
+  const src = name === "Zustand" ? "/zustand-original.svg" : logo && `/images/technology/${logo}.svg`;
+  const Icon = skillIcons[name];
+
+  if (src) {
+    return <span className="abx__tech-logo" aria-hidden="true"><Image src={src} alt="" width={18} height={18} unoptimized /></span>;
+  }
+  return Icon ? <Icon size={16} aria-hidden="true" /> : null;
+}
 
 export function About() {
   const { copy, direction, href } = usePortfolioLocale();
@@ -35,7 +82,20 @@ export function About() {
       </div></div>
       <ol className="abx__kit" id="about-kit">{skillGroups.map((group, index) => <li className="abx__group abx__reveal" id={`about-group-${index + 1}`} data-layer={`group-${index + 1}`} key={group.title}>
         <span className="abx__num" aria-hidden="true">0{index + 1}</span><h3 className="abx__group-title">{copy.skillGroups[index]}</h3>
-        <div className="abx__group-body"><ul className="abx__skills">{group.skills.map(skill => <li key={skill}>{skill}</li>)}</ul><ul className="abx__tools">{group.tools.map((tool, toolIndex) => <li key={tool.name}><a className="abx__tool" id={`about-tool-${index + 1}-${toolIndex + 1}`} href={tool.href} target="_blank" rel="noopener noreferrer"><span className="owner-tool-mark" aria-hidden="true">{tool.mark}</span><span>{tool.name}</span></a></li>)}</ul></div>
+        <div className="abx__group-body">
+          <ul className="abx__skills">
+            {group.skills.map(skill => <li key={skill}><SkillIcon name={skill} /><span>{skill}</span></li>)}
+          </ul>
+          <ul className="abx__tools">
+            {group.tools.map((tool, toolIndex) => (
+              <li key={tool.name}>
+                <a className="abx__tool" id={`about-tool-${index + 1}-${toolIndex + 1}`} href={tool.href} target="_blank" rel="noopener noreferrer">
+                  <SkillIcon name={tool.name} /><span>{tool.name}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </li>)}</ol>
     </section>
     <Script id="portfolio-about" src="/animations/about.js" type="module" strategy="afterInteractive" />

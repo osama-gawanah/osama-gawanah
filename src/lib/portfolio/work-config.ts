@@ -13,7 +13,7 @@ export function getWorkConfig(locale: Locale) {
     })),
     quote: copy.quote,
     quoteName: profile.englishName,
-    quoteRole: "Frontend Developer · React & Next.js",
+    quoteRole: copy.title,
     quoteLabel: copy.quoteLabel,
     portrait: { src: profile.portrait, alt: copy.name },
     quotePhoto: { src: profile.portrait, alt: copy.name },

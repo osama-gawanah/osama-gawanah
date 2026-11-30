@@ -2,10 +2,10 @@
   "name": "Osama Gawanah",
   "initials": "OG",
   "url": "https://osamagawanah.com",
-  "location": "Gaza, Palestine",
-  "locationLink": "https://www.google.com/maps/place/gaza",
-  "description": "I am a skilled Frontend Developer with 4+ years of experience in web development. My expertise lies in crafting user-friendly and visually appealing interfaces using HTML, CSS, JavaScript, React, Next.js, and more.",
-  "summary": "I am a skilled Frontend Developer with 4+ years of experience in web development. My expertise lies in crafting user-friendly and visually appealing interfaces using HTML, CSS, JavaScript, React, Next.js, and more. With a keen eye for design and a strong understanding of user experience principles, I am proficient in translating UI/UX designs into responsive and interactive web applications. I am passionate about staying updated with the latest trends and technologies in frontend development to deliver cutting-edge solutions.",
+  "location": "Palestine",
+  "locationLink": "https://www.google.com/maps/place/Palestine",
+  "description": "Full-stack web developer building responsive interfaces, backend services, and databases with React, Next.js, Node.js, NestJS, and PostgreSQL.",
+  "summary": "I'm a full-stack web developer with over four years of web development experience. I build responsive interfaces, APIs, and the services that connect them. I build responsive interfaces with React and Next.js, develop REST and GraphQL APIs with Node.js and NestJS, and work with PostgreSQL and Prisma.",
   "avatarUrl": "/me.png",
   "skills": [
     "React",
@@ -25,7 +25,7 @@
     "TypeScript"
   ],
   "contact": {
-    "email": "osama.gawanah@gmail.com",
+    "email": "osama.jawanh@gmail.com",
     "tel": "+972567008908",
     "social": {
       "WhatsApp": {
@@ -40,7 +40,7 @@
       },
       "email": {
         "name": "Send Email",
-        "url": "mailto:osama.gawanah@gmail.com",
+        "url": "mailto:osama.jawanh@gmail.com",
         "navbar": false
       }
     }
@@ -394,13 +394,13 @@
   ],
   "hackathons": [],
   "nameAr": "أسامة جعوانة",
-  "locationAr": "غزة، فلسطين",
-  "title": "Frontend Developer",
-  "titleAr": "مطوّر واجهات أمامية",
+  "locationAr": "فلسطين",
+  "title": "Full-Stack Web Developer",
+  "titleAr": "مطوّر ويب متكامل",
   "portrait": "/images/osama-portrait.png",
-  "intro": "أحوّل الأفكار إلى واجهات سريعة ومتقنة. أبني تجارب رقمية باستخدام React وNext.js، من المواقع الشخصية إلى منصات التجارة والذكاء الاصطناعي.",
-  "statement": "مطوّر واجهات أمامية بخبرة تزيد عن أربع سنوات، أحوّل التصاميم إلى تطبيقات تفاعلية تجمع وضوح التجربة وجودة التنفيذ.",
-  "background": "أطوّر واجهات المواقع والمنصات باستخدام React وNext.js، وأهتم بتفاصيل التفاعل والأداء وتجربة المستخدم على مختلف الأجهزة.",
+  "intro": "أطوّر تطبيقات ويب متكاملة، من الواجهات باستخدام React وNext.js إلى خدمات الباك إند باستخدام Node.js وNestJS.",
+  "statement": "مطوّر ويب متكامل بخبرة تزيد عن أربع سنوات في تطوير الويب. أبني واجهات متجاوبة، وأطوّر واجهات برمجة التطبيقات والخدمات اللي تدعمها.",
+  "background": "أستخدم React وNext.js لبناء واجهات متجاوبة، وأطوّر خدمات REST وGraphQL باستخدام Node.js وNestJS، وأتعامل مع PostgreSQL وPrisma.",
   "note": "قدت تطوير الواجهات في Mlsoon عبر لوحة إدارة المنصة ولوحة التاجر والمتجر، وعملت على منصات طبية مدعومة بالذكاء الاصطناعي وحلول لإدارة الملفات والتجارة الإلكترونية.",
-  "footer": "مطوّر واجهات من غزة. أبني مواقع ومنصات رقمية بواجهات واضحة وتفاعلات مدروسة، مع اهتمام بالأداء والتفاصيل."
+  "footer": "مطوّر ويب متكامل. أبني مواقع ومنصات رقمية، من واجهة المستخدم إلى واجهات برمجة التطبيقات وقواعد البيانات."
 }
