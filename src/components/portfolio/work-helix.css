@@ -55,7 +55,7 @@
   gap:32px 24px;
   max-width:1260px;
   margin:0 auto;
-  padding:var(--hrh-g) var(--hrh-g) clamp(48px,7vw,100px);
+  padding:var(--hrh-g) var(--hrh-g) 146px;
   list-style:none;
 }
 .hrh-card{display:block;color:inherit;text-decoration:none}
@@ -74,6 +74,15 @@
 .hrh-line-accent { color: var(--accent-brand); }
 .hrh-cap { letter-spacing: normal; text-transform: none; }
 .hrh-card-img img { object-position: top; }
+.hrh-card-img img[src="/works/magrabi_Logo_and_name.svg"] {
+  background: white;
+  padding: 12%;
+  object-fit: contain;
+  object-position: center;
+}
+@media (max-width: 809.98px) {
+  .hrh-grid { padding-bottom:88px; }
+}
 @media (max-width: 719px) {
   .hrh-root { --hrh-pin-height: 425svh; }
   .hrh-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 12px; }

@@ -1,6 +1,8 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { usePortfolioLocale } from "@/i18n/portfolio-locale";
 
 import Script from "next/script";
@@ -11,7 +13,7 @@ import { getWorkConfig } from "@/lib/portfolio/work-config";
 import { workStyles } from "./work-styles";
 
 export function WorkGallery() {
-  const { copy, direction, locale } = usePortfolioLocale();
+  const { copy, direction, href, locale } = usePortfolioLocale();
   const { resolvedTheme } = useTheme();
   useEffect(() => {
     if (!resolvedTheme) return;
@@ -39,6 +41,12 @@ export function WorkGallery() {
         </ul>
         <div className={workStyles.gl} data-cg="gl" aria-hidden="true" /><a className={workStyles.front} data-cg="front" tabIndex={-1} aria-hidden="true" href={first.href ?? undefined} />
         <a className={workStyles.caption} data-cg="caption" tabIndex={-1} aria-hidden="true" href={first.href ?? undefined}><span>{first.title}</span><svg className={workStyles.captionIcon} viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M4.5 11.5l7-7M5.5 4.5h6v6" /></svg></a><i className={workStyles.probe} data-cg="probe" aria-hidden="true" />
+      </div>
+      <div className={workStyles.browseRow}>
+        <Link className={workStyles.browseLink} href={href("/work#work-projects")}>
+          {copy.browseMoreWork}
+          <ArrowRight className={workStyles.browseIcon} size={18} aria-hidden="true" />
+        </Link>
       </div>
     </section>,
     <script type="application/json" data-coil-data="" dangerouslySetInnerHTML={{ __html: JSON.stringify(config).replace(/</g, "\\u003c") }} />

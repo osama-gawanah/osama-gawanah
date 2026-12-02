@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 720">
+  <rect width="1080" height="720" fill="#f1e4fd"/>
+  <circle cx="135" cy="680" r="245" fill="#dfc4fa"/>
+  <circle cx="1030" cy="75" r="245" fill="#fbd0d8"/>
+  <rect x="48" y="48" width="984" height="624" rx="30" fill="none" stroke="#362442" stroke-opacity=".3" stroke-width="2"/>
+  <text x="540" y="360" fill="#362442" text-anchor="middle" dominant-baseline="central" font-family="Georgia, serif" font-weight="bold" font-size="125" letter-spacing="-5">Fallalaland</text>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="720" viewBox="0 0 1080 720">
+  <rect width="1080" height="720" fill="#eff5f9"/>
+  <circle cx="1080" cy="0" r="305" fill="#dcebf5"/>
+  <circle cx="0" cy="720" r="240" fill="#dcebf5"/>
+  <rect x="48" y="48" width="984" height="624" rx="30" fill="none" stroke="#a2bbc9" stroke-width="2"/>
+  <text x="540" y="360" fill="#15364c" text-anchor="middle" dominant-baseline="central" font-family="Arial, sans-serif" font-weight="bold" font-size="98">Magrabi Health</text>
+</svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 720">
+  <rect width="1080" height="720" fill="#191916"/>
+  <circle cx="540" cy="360" r="245" fill="none" stroke="#c55d43" stroke-width="2"/>
+  <circle cx="540" cy="360" r="224" fill="none" stroke="#c55d43" stroke-width="1"/>
+  <rect x="48" y="48" width="984" height="624" rx="30" fill="none" stroke="#ebdfc8" stroke-opacity=".3" stroke-width="2"/>
+  <text x="540" y="360" fill="#ebdfc8" text-anchor="middle" dominant-baseline="central" font-family="Georgia, serif" font-size="126" letter-spacing="4">Menya</text>
+</svg>

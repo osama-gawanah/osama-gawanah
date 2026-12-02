@@ -141,8 +141,10 @@ export function WorkReel() {
       L.W = W
       L.H = H
       const mobile = W < 720
-      const g = parseFloat(getComputedStyle(foot).paddingInlineStart) || 24
-      L.bottom = g + 54
+      const footStyle = getComputedStyle(foot)
+      const g = parseFloat(footStyle.paddingInlineStart) || 24
+      // The footer canvas overlaps the gallery by half its height.
+      L.bottom = Math.max(parseFloat(footStyle.bottom) || 0, W < 810 ? 88 : 146)
 
       // helix
       const U = Math.max(Math.min(W, H * 1.6), H * 0.62)
